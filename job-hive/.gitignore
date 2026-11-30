@@ -2,3 +2,5 @@
 dist
 .DS_Store
 _legacy_build
+.vercel
+.env*
