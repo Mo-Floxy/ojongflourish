@@ -13,6 +13,7 @@ import FeatureDetail from './pages/FeatureDetail.jsx'
 import Login from './pages/Login.jsx'
 import GetStarted from './pages/GetStarted.jsx'
 import Account from './pages/Account.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollManager() {
@@ -63,7 +64,7 @@ export default function App() {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <Account />
+                  <Dashboard />
                 </ProtectedRoute>
               }
             />

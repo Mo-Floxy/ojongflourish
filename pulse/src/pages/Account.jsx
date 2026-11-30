@@ -134,8 +134,11 @@ export default function Account() {
 
             <Reveal className="account-card account-next" delay={0.1}>
               <Sparkles size={22} aria-hidden="true" />
-              <h3>Next: your dashboard</h3>
-              <p>Activity summaries, goals and charts arrive in Phase 3.</p>
+              <h3>Your dashboard is ready</h3>
+              <p>Activity summaries, goals and charts are live as a clear sample preview.</p>
+              <Button to="/dashboard" variant="lime" size="sm" icon={ArrowUpRight} className="mt-3">
+                Open dashboard
+              </Button>
               <span className="account-next__phase">Phase 03</span>
             </Reveal>
           </div>

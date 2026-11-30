@@ -1,7 +1,7 @@
-# PULSE — Phases 1 & 2
+# PULSE — Phases 1, 2 & 3
 
-Premium wellness and fitness platform with a complete Phase 1 homepage and a Phase 2 full-stack
-authentication layer.
+Premium wellness and fitness platform with a complete Phase 1 homepage, a Phase 2 full-stack
+authentication layer, and a Phase 3 personal dashboard preview.
 
 **Tagline:** Move Better. Live Stronger.
 
@@ -17,6 +17,17 @@ authentication layer.
 - Rate limiting, Helmet security headers, CORS configuration and validation
 - React Auth context, login form, registration form and account page
 - Vercel serverless API route at `/api`
+
+## Phase 3 included
+
+- Protected `/dashboard` page with time-based greeting and week/month toggle
+- Five sample metric cards with period-specific data
+- Accessible CSS activity chart with a goal line and trend summary
+- Daily goal progress bars with `role="progressbar"`
+- Sample movement feed with a local-only quick-add form
+- Habit streak grid with seven-day sample check-ins
+- Quick links to all feature previews and account settings
+- Clearly labeled sample data, with no false claim of saved progress
 
 ## Setup
 
@@ -113,8 +124,9 @@ pulse/
 
 ## Roadmap status
 
-Phases 1 and 2 are implemented. The personal dashboard, workout tools, nutrition tracking, habit
-tools, analytics and AI coaching remain planned for later phases. Phase 3 is next.
+Phases 1, 2 and 3 are implemented. The dashboard currently runs on clearly labeled sample data.
+Real workout, nutrition, hydration, habit, sleep and analytics tracking remain planned for the next
+phase.
 
 Photography is bundled locally from Unsplash. Dashboard data and testimonials on the marketing
 homepage are illustrative samples, not real user information.

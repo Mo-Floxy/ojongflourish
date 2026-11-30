@@ -33,7 +33,13 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const isHome = location.pathname === '/'
   const solid = !isHome || scrolled || menuOpen
-  const links = user ? [...baseLinks, { to: '/account', label: 'Account' }] : baseLinks
+  const links = user
+    ? [
+        ...baseLinks,
+        { to: '/dashboard', label: 'Dashboard' },
+        { to: '/account', label: 'Account' },
+      ]
+    : baseLinks
 
   useEffect(() => {
     setMenuOpen(false)
@@ -82,7 +88,7 @@ export default function Header() {
         <div className="site-header__actions">
           {user ? (
             <>
-              <Link to="/account" className="header-login">
+              <Link to="/dashboard" className="header-login">
                 {user.name.split(' ')[0]}
               </Link>
               <Button
