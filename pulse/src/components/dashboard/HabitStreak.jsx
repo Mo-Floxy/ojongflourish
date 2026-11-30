@@ -17,9 +17,18 @@ export default function HabitStreak({ days }) {
         </span>
       </div>
 
-      <div className="dash-habit-grid" aria-label={`${completed} of ${days.length} sample habit days completed`}>
+      <div
+        className="dash-habit-grid"
+        role="list"
+        aria-label={`${completed} of ${days.length} sample habit days completed`}
+      >
         {days.map((day) => (
-          <div className={`dash-habit ${day.complete ? 'is-complete' : ''}`} key={day.label}>
+          <div
+            className={`dash-habit ${day.complete ? 'is-complete' : ''}`}
+            key={day.label}
+            role="listitem"
+            aria-label={`${day.label}: ${day.complete ? 'complete' : 'not complete'}`}
+          >
             <span>{day.label}</span>
             <i aria-hidden="true">{day.complete ? <Check size={18} strokeWidth={3} /> : null}</i>
           </div>
