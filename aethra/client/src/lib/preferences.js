@@ -6,13 +6,21 @@ export const DEFAULT_PREFERENCES = {
   reducedMotion: false,
 };
 
+export const ACCENTS = [
+  { value: 'blue', color: '#3b82f6' },
+  { value: 'violet', color: '#8b5cf6' },
+  { value: 'cyan', color: '#22d3ee' },
+  { value: 'rose', color: '#f43f5e' },
+  { value: 'amber', color: '#f59e0b' },
+];
+
 const THEMES = ['midnight', 'dark', 'aurora'];
-const ACCENTS = ['blue', 'violet', 'cyan', 'rose', 'amber'];
+const ACCENT_VALUES = ACCENTS.map((item) => item.value);
 
 export function normalizePreferences(values = {}) {
   return {
     theme: THEMES.includes(values.theme) ? values.theme : DEFAULT_PREFERENCES.theme,
-    accent: ACCENTS.includes(values.accent) ? values.accent : DEFAULT_PREFERENCES.accent,
+    accent: ACCENT_VALUES.includes(values.accent) ? values.accent : DEFAULT_PREFERENCES.accent,
     reducedMotion: Boolean(values.reducedMotion),
   };
 }

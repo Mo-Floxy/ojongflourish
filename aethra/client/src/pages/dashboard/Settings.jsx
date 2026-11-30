@@ -16,21 +16,13 @@ import { useNavigate } from 'react-router-dom';
 import { ErrorState, LoadingState, PageHeader } from '../../components/common/States';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { applyPreferences, cachePreferences } from '../../lib/preferences';
+import { ACCENTS, applyPreferences, cachePreferences } from '../../lib/preferences';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: UserRound },
   { id: 'preferences', label: 'Preferences', icon: SlidersHorizontal },
   { id: 'voice', label: 'Voice', icon: Volume2 },
   { id: 'security', label: 'Security', icon: ShieldCheck },
-];
-
-const ACCENTS = [
-  { value: 'blue', color: '#3b82f6' },
-  { value: 'violet', color: '#8b5cf6' },
-  { value: 'cyan', color: '#22d3ee' },
-  { value: 'rose', color: '#f43f5e' },
-  { value: 'amber', color: '#f59e0b' },
 ];
 
 const THEMES = [

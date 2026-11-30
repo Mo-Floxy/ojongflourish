@@ -63,11 +63,6 @@ router.post(
       const tokens = await issueTokenPair({ id: userId });
       await storeRefreshToken(connection, userId, tokens.refreshToken);
 
-      await connection.execute(
-        'INSERT INTO usage_records (user_id, action, amount, provider, model) VALUES (?, ?, ?, ?, ?)',
-        [userId, 'chat_message', 0, 'system', 'registration'],
-      );
-
       return { userId, tokens };
     });
 

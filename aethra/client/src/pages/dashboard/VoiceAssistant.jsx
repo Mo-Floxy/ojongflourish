@@ -5,6 +5,7 @@ import { ArrowUp, Mic, MicOff, Square, Volume2, VolumeX } from 'lucide-react';
 import AIOrb from '../../components/three/AIOrb';
 import { PageHeader, SetupNotice } from '../../components/common/States';
 import { api, apiStream } from '../../lib/api';
+import { speakText, stopSpeaking } from '../../lib/speech';
 
 const SpeechRecognition = typeof window !== 'undefined'
   ? window.SpeechRecognition || window.webkitSpeechRecognition
@@ -32,22 +33,12 @@ export default function VoiceAssistant() {
   }, []);
 
   const speak = useCallback((text) => {
-    if (!('speechSynthesis' in window) || !preferences?.voiceEnabled) {
-      setState('idle');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text.replace(/[#*`_>]/g, '').slice(0, 1200));
-    utterance.rate = preferences.voiceRate || 1;
-    utterance.pitch = preferences.voicePitch || 1;
-    if (preferences.voiceName && preferences.voiceName !== 'default') {
-      const voice = window.speechSynthesis.getVoices().find((item) => item.name === preferences.voiceName);
-      if (voice) utterance.voice = voice;
-    }
-    utterance.onstart = () => setState('speaking');
-    utterance.onend = () => setState('idle');
-    utterance.onerror = () => setState('idle');
-    window.speechSynthesis.speak(utterance);
+    const spoken = speakText(text, preferences, {
+      onStart: () => setState('speaking'),
+      onEnd: () => setState('idle'),
+      onError: () => setState('idle'),
+    });
+    if (!spoken) setState('idle');
   }, [preferences]);
 
   const respond = useCallback(async (text) => {
@@ -142,7 +133,7 @@ export default function VoiceAssistant() {
   const stopAll = () => {
     recognitionRef.current?.stop?.();
     recognitionRef.current = null;
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     setState('idle');
   };
 
@@ -179,11 +170,15 @@ export default function VoiceAssistant() {
           <strong>{statusLabel}</strong>
         </div>
         <div className="nx-voice__controls">
-          <button className={`nx-btn ${state === 'listening' ? 'nx-btn--ghost' : 'nx-btn--primary'}`} onClick={startListening} disabled={state !== 'idle' || !aiConfigured}>
+          <button
+            className={`nx-btn ${state === 'listening' ? 'nx-btn--ghost' : 'nx-btn--primary'}`}
+            onClick={state === 'listening' ? stopAll : startListening}
+            disabled={(state !== 'idle' && state !== 'listening') || !aiConfigured}
+          >
             {state === 'listening' ? <MicOff size={17} /> : <Mic size={17} />} {state === 'listening' ? 'Stop listening' : 'Start speaking'}
           </button>
           <button className="nx-btn nx-btn--ghost" onClick={stopAll} disabled={state === 'idle'}><Square size={15} /> Stop</button>
-          <button className="nx-btn nx-btn--icon" onClick={() => { window.speechSynthesis?.cancel(); setState('idle'); }} title="Stop speaking"><VolumeX size={17} /></button>
+          <button className="nx-btn nx-btn--icon" onClick={() => { stopSpeaking(); setState('idle'); }} title="Stop speaking" aria-label="Stop speaking"><VolumeX size={17} /></button>
         </div>
       </div>
 

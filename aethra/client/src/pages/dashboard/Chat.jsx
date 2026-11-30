@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router-dom';
 import AIOrb from '../../components/three/AIOrb';
 import { EmptyState, ErrorState, SetupNotice } from '../../components/common/States';
 import { api, apiStream } from '../../lib/api';
+import { speakText } from '../../lib/speech';
 
 function Message({ message, onCopy, onRegenerate, streaming }) {
   const [copied, setCopied] = useState(false);
@@ -66,6 +67,7 @@ export default function Chat() {
   const [error, setError] = useState('');
   const [listError, setListError] = useState('');
   const [aiConfigured, setAiConfigured] = useState(true);
+  const [preferences, setPreferences] = useState(null);
   const textareaRef = useRef(null);
   const bottomRef = useRef(null);
 
@@ -101,6 +103,7 @@ export default function Chat() {
       }
     });
     api('/health').then((data) => setAiConfigured(data.aiConfigured)).catch(() => {});
+    api('/settings').then((data) => setPreferences(data.preferences)).catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { loadMessages(activeId); }, [activeId, loadMessages]);
@@ -129,6 +132,7 @@ export default function Chat() {
           : message
       )));
       setStreamText('');
+      speakText(payload.content, preferences);
     }
   };
 
@@ -215,7 +219,7 @@ export default function Chat() {
                 <span className="nx-dot" />
                 <span><strong>{conversation.title}</strong><small>{conversation.last_message || 'Empty conversation'}</small></span>
               </button>
-              <button className="nx-chat__thread-delete" onClick={() => removeConversation(conversation.id)} title="Delete conversation"><Trash2 size={14} /></button>
+              <button className="nx-chat__thread-delete" onClick={() => removeConversation(conversation.id)} title="Delete conversation" aria-label={`Delete ${conversation.title}`}><Trash2 size={14} /></button>
             </div>
           ))}
         </div>

@@ -65,7 +65,9 @@ export default function ImageStudio() {
         body: { prompt: prompt.trim(), negativePrompt: negativePrompt.trim() || undefined, style, aspectRatio },
       });
       setImages((current) => [data.image, ...current]);
-      setNotice('Image generated and added to your history.');
+      setNotice(data.image.isSaved
+        ? 'Image generated and saved to My Creations.'
+        : 'Image generated and added to your history.');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -186,10 +188,16 @@ export default function ImageStudio() {
                     <p>{image.prompt}</p>
                     <div className="nx-studio__tile-actions">
                       {image.status === 'completed' && <>
-                        <button onClick={() => download(image)} title="Download"><Download size={15} /></button>
-                        <button onClick={() => save(image)} title={image.isSaved ? 'Saved' : 'Save to creations'}>{image.isSaved ? <Check size={15} /> : <BookmarkPlus size={15} />}</button>
+                        <button onClick={() => download(image)} title="Download" aria-label="Download image"><Download size={15} /></button>
+                        <button
+                          onClick={() => save(image)}
+                          title={image.isSaved ? 'Saved' : 'Save to creations'}
+                          aria-label={image.isSaved ? 'Already saved' : 'Save to creations'}
+                        >
+                          {image.isSaved ? <Check size={15} /> : <BookmarkPlus size={15} />}
+                        </button>
                       </>}
-                      <button onClick={() => remove(image)} title="Delete"><Trash2 size={15} /></button>
+                      <button onClick={() => remove(image)} title="Delete" aria-label="Delete image"><Trash2 size={15} /></button>
                     </div>
                   </div>
                   <span className="nx-studio__tile-tag nx-mono">{image.aspectRatio} · {image.style}</span>

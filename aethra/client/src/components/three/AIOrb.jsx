@@ -226,14 +226,19 @@ export default function AIOrb({ state = 'idle', compact = false, className = '' 
     const rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
       setMobile(mq.matches);
-      setReducedMotion(rmq.matches);
+      setReducedMotion(
+        rmq.matches || document.documentElement.classList.contains('nx-reduced-motion'),
+      );
     };
+    const observer = new MutationObserver(sync);
     sync();
     mq.addEventListener?.('change', sync);
     rmq.addEventListener?.('change', sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => {
       mq.removeEventListener?.('change', sync);
       rmq.removeEventListener?.('change', sync);
+      observer.disconnect();
     };
   }, []);
 

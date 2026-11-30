@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../lib/auth';
+import { ACCENTS } from '../../lib/preferences';
 import AIOrb from '../three/AIOrb';
 import Brand from '../Brand';
 
@@ -41,6 +42,7 @@ export default function DashboardLayout() {
   }, [location.pathname]);
 
   const initials = user?.firstName?.[0] + (user?.lastName?.[0] || '');
+  const avatarColor = ACCENTS.find((item) => item.value === user?.avatarColor)?.color || ACCENTS[0].color;
 
   const handleLogout = async () => {
     await logout();
@@ -103,7 +105,13 @@ export default function DashboardLayout() {
           <div className="nx-topbar__right">
             <span className="nx-topbar__status"><span className="nx-dot" /> Systems online</span>
             <div className="nx-topbar__user">
-              <button className="nx-topbar__avatar" onClick={() => setMenuOpen(!menuOpen)} aria-label="Account menu" aria-expanded={menuOpen}>
+              <button
+                className="nx-topbar__avatar"
+                style={{ background: `linear-gradient(135deg, ${avatarColor}, #0b1024)` }}
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Account menu"
+                aria-expanded={menuOpen}
+              >
                 {initials || 'AE'}
               </button>
               <AnimatePresence>

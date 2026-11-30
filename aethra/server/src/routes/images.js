@@ -79,12 +79,14 @@ router.post(
       );
 
       const pref = await queryOne('SELECT auto_save_images FROM user_preferences WHERE user_id = ?', [req.user.id]);
+      let autoSaved = false;
       if (pref?.auto_save_images) {
         await query(
           `INSERT IGNORE INTO saved_creations (user_id, image_id, title)
            VALUES (?, ?, ?)`,
           [req.user.id, imageId, prompt.trim().slice(0, 180)],
         );
+        autoSaved = true;
       }
 
       await query(
@@ -93,7 +95,7 @@ router.post(
       );
 
       const image = await queryOne('SELECT * FROM generated_images WHERE id = ?', [imageId]);
-      res.status(201).json({ image: publicImage(image) });
+      res.status(201).json({ image: { ...publicImage(image), isSaved: autoSaved } });
     } catch (error) {
       await query(
         'UPDATE generated_images SET status = ?, error_message = ? WHERE id = ?',

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, FolderHeart, Heart, Search, Trash2, X } from 'lucide-react';
 import AuthenticatedImage from '../../components/common/AuthenticatedImage';
@@ -12,6 +12,7 @@ export default function Creations() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const closeRef = useRef(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -30,6 +31,20 @@ export default function Creations() {
     const timer = setTimeout(load, 250);
     return () => clearTimeout(timer);
   }, [load]);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const previous = document.activeElement;
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previous?.focus?.();
+    };
+  }, [selected]);
 
   const download = async (creation) => {
     try {
@@ -84,15 +99,15 @@ export default function Creations() {
           <div className="nx-creations__grid">
             {creations.map((creation, index) => (
               <motion.article className="nx-glass nx-creation" key={creation.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.04, 0.4) }}>
-                <button className="nx-creation__image" onClick={() => setSelected(creation)}>
+                <button className="nx-creation__image" onClick={() => setSelected(creation)} aria-label={`View ${creation.title}`}>
                   <AuthenticatedImage src={creation.fileUrl} alt={creation.title} loading="lazy" />
                 </button>
                 <div className="nx-creation__body">
                   <div><strong>{creation.title}</strong><small>{creation.style} · {creation.aspectRatio}</small></div>
                   <div className="nx-creation__actions">
-                    <button onClick={() => toggleFavourite(creation)} title="Favourite" className={creation.isFavourite ? 'is-favourite' : ''}><Heart size={15} fill={creation.isFavourite ? 'currentColor' : 'none'} /></button>
-                    <button onClick={() => download(creation)} title="Download"><Download size={15} /></button>
-                    <button onClick={() => remove(creation)} title="Remove"><Trash2 size={15} /></button>
+                    <button onClick={() => toggleFavourite(creation)} title="Favourite" aria-label={creation.isFavourite ? 'Remove from favourites' : 'Add to favourites'} className={creation.isFavourite ? 'is-favourite' : ''}><Heart size={15} fill={creation.isFavourite ? 'currentColor' : 'none'} /></button>
+                    <button onClick={() => download(creation)} title="Download" aria-label={`Download ${creation.title}`}><Download size={15} /></button>
+                    <button onClick={() => remove(creation)} title="Remove" aria-label={`Remove ${creation.title}`}><Trash2 size={15} /></button>
                   </div>
                 </div>
               </motion.article>
@@ -104,12 +119,21 @@ export default function Creations() {
       <AnimatePresence>
         {selected && (
           <motion.div className="nx-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)}>
-            <motion.div className="nx-modal__panel nx-glass" initial={{ scale: 0.96, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96 }} onClick={(e) => e.stopPropagation()}>
-              <button className="nx-modal__close nx-btn nx-btn--icon" onClick={() => setSelected(null)}><X size={18} /></button>
+            <motion.div
+              className="nx-modal__panel nx-glass"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="creation-dialog-title"
+              initial={{ scale: 0.96, y: 12 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button ref={closeRef} className="nx-modal__close nx-btn nx-btn--icon" onClick={() => setSelected(null)} aria-label="Close details"><X size={18} /></button>
               <AuthenticatedImage src={selected.fileUrl} alt={selected.title} />
               <div className="nx-modal__details">
                 <span className="nx-eyebrow">Creation details</span>
-                <h2>{selected.title}</h2>
+                <h2 id="creation-dialog-title">{selected.title}</h2>
                 <p className="nx-muted">{selected.prompt}</p>
                 <dl>
                   <div><dt>Style</dt><dd>{selected.style}</dd></div>
