@@ -245,3 +245,33 @@
   .detail-title { font-size: 1.6rem; }
   .detail-card { padding: 1.25rem; }
 }
+/* EMPLOYER SUITE */
+.action-row, .panel-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.panel-head { margin-bottom: 1rem; }
+.panel-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; }
+.account-switch { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-top: 1.5rem; max-width: 380px; }
+.account-switch button { border: 0; background: transparent; padding: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.post-job-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: start; }
+.post-job-layout h1 { margin-top: .25rem; }
+.post-job-layout .detail-card label span { font-size: .82rem; }
+.post-job-layout .filter-toggle { flex-direction: row; align-items: center; }
+.applicant-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; align-items: start; }
+.applicant-row { display: flex; align-items: center; gap: .85rem; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: transparent; padding: .85rem .25rem; cursor: pointer; }
+.applicant-row:first-child { border-top: 0; }
+.applicant-row:hover, .applicant-row.is-active { background: var(--surface-2); border-radius: 12px; }
+.applicant-row > div { flex: 1; min-width: 0; }
+.applicant-contact { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .9rem; margin-bottom: 1.25rem; }
+.applicant-contact span { display: inline-flex; align-items: center; gap: .4rem; }
+.candidate-note { background: var(--surface-2); border-radius: 12px; padding: 1rem; margin-bottom: 1.25rem; }
+.candidate-note p:last-child { margin: 0; color: #43534b; }
+.applicant-field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; font-size: .84rem; font-weight: 700; color: #43534b; }
+.applicant-field select, .applicant-field textarea { padding: .75rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--text); width: 100%; }
+@media (max-width: 1024px) {
+  .post-job-layout, .applicant-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .form-row { grid-template-columns: 1fr; }
+  .action-row { align-items: stretch; }
+  .action-row .btn { flex: 1; justify-content: center; }
+}
