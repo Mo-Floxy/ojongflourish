@@ -1,4 +1,7 @@
 import app from '../server/src/app.js';
+import { assertProductionSecrets } from '../server/src/config/env.js';
+
+assertProductionSecrets();
 
 /**
  * Vercel serverless entry point.

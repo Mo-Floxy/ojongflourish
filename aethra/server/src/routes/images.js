@@ -41,6 +41,7 @@ router.post(
   '/generate',
   validate({
     prompt: [required('Prompt'), minLength('Prompt', 3), maxLength('Prompt', 4000)],
+    negativePrompt: [maxLength('Negative prompt', 1000)],
     style: [isOneOf('Style', IMAGE_STYLES)],
     aspectRatio: [isOneOf('Aspect ratio', ASPECT_RATIOS)],
   }),
@@ -52,12 +53,13 @@ router.post(
       );
     }
 
-    const { prompt, negativePrompt, style, aspectRatio } = req.body;
+    const { prompt, style = 'cinematic', aspectRatio = '1:1' } = req.body;
+    const negativePrompt = req.body.negativePrompt?.trim() || undefined;
     const [insert] = await query(
       `INSERT INTO generated_images
         (user_id, prompt, negative_prompt, style, aspect_ratio, provider, model, status)
        VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`,
-      [req.user.id, prompt.trim(), negativePrompt?.trim() || null, style, aspectRatio, env.image.provider, env.image.model],
+      [req.user.id, prompt.trim(), negativePrompt || null, style, aspectRatio, env.image.provider, env.image.model],
     );
     const imageId = Number(insert.insertId);
 

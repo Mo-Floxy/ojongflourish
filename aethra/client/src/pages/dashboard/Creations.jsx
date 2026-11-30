@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, FolderHeart, Heart, Search, Trash2, X } from 'lucide-react';
+import AuthenticatedImage from '../../components/common/AuthenticatedImage';
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '../../components/common/States';
 import { api, downloadBlob } from '../../lib/api';
 
@@ -84,7 +85,7 @@ export default function Creations() {
             {creations.map((creation, index) => (
               <motion.article className="nx-glass nx-creation" key={creation.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.04, 0.4) }}>
                 <button className="nx-creation__image" onClick={() => setSelected(creation)}>
-                  <img src={creation.fileUrl} alt={creation.title} loading="lazy" />
+                  <AuthenticatedImage src={creation.fileUrl} alt={creation.title} loading="lazy" />
                 </button>
                 <div className="nx-creation__body">
                   <div><strong>{creation.title}</strong><small>{creation.style} · {creation.aspectRatio}</small></div>
@@ -105,7 +106,7 @@ export default function Creations() {
           <motion.div className="nx-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)}>
             <motion.div className="nx-modal__panel nx-glass" initial={{ scale: 0.96, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96 }} onClick={(e) => e.stopPropagation()}>
               <button className="nx-modal__close nx-btn nx-btn--icon" onClick={() => setSelected(null)}><X size={18} /></button>
-              <img src={selected.fileUrl} alt={selected.title} />
+              <AuthenticatedImage src={selected.fileUrl} alt={selected.title} />
               <div className="nx-modal__details">
                 <span className="nx-eyebrow">Creation details</span>
                 <h2>{selected.title}</h2>

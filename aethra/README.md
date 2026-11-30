@@ -242,6 +242,8 @@ DB_USER=...
 DB_PASSWORD=...
 DB_NAME=aethra_db
 DB_SSL=true
+DB_SSL_CA=<path or inline PEM certificate, if your provider requires one>
+DB_SSL_REJECT_UNAUTHORIZED=true
 JWT_SECRET=<long random value>
 JWT_ACCESS_TTL=15m
 JWT_REFRESH_TTL=7d
@@ -277,8 +279,8 @@ You can also deploy `server/` to any Node host and set `VITE_API_URL` to the ful
 
 - Never commit `server/.env` or `client/.env.local`.
 - Use a long random `JWT_SECRET` in production.
-- Keep `DB_SSL=true` for remote database providers.
-- `MAIL_MODE=dev` returns reset links in API responses and must not be used in production.
+- Keep `DB_SSL=true` for remote database providers. Production verifies certificates by default; supply `DB_SSL_CA` for private CAs or explicitly set `DB_SSL_REJECT_UNAUTHORIZED=false` to opt out.
+- `MAIL_MODE=dev` returns reset links in API responses and is ignored in production; configure SMTP to enable password recovery.
 - Provider keys are read only by the server and are never included in frontend bundles.
 - `npm run check` verifies both the server tests and the production client build.
 

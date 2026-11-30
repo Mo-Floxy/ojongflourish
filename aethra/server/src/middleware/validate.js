@@ -25,7 +25,7 @@ export const strongPassword = (label = 'Password') => (value) => {
 };
 
 export const isOneOf = (label, values) => (value) =>
-  values.includes(value) ? null : `${label} must be one of: ${values.join(', ')}.`;
+  value === undefined || values.includes(value) ? null : `${label} must be one of: ${values.join(', ')}.`;
 
 export const isBoolean = (label) => (value) =>
   value === undefined || typeof value === 'boolean' ? null : `${label} must be true or false.`;

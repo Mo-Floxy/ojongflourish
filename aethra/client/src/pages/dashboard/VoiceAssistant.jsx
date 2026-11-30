@@ -70,7 +70,10 @@ export default function VoiceAssistant() {
             full += payload.token;
             setReply(full);
           }
-          if (event === 'error') setError(payload.message);
+          if (event === 'error') {
+            setError(payload.message || 'The response stream failed.');
+            setState('idle');
+          }
           if (event === 'done') {
             full = payload.content;
             setReply(full);

@@ -14,11 +14,13 @@ const bool = (key, fallback = false) => {
   return ['1', 'true', 'yes', 'on'].includes(value.toLowerCase());
 };
 
+const nodeEnv = str('NODE_ENV', 'development');
 const dbHost = str('DB_HOST', '127.0.0.1');
 const isRemoteDb = !['localhost', '127.0.0.1', '::1'].includes(dbHost);
+const mailMode = str('MAIL_MODE', nodeEnv === 'production' ? 'smtp' : 'dev');
 
 export const env = {
-  nodeEnv: str('NODE_ENV', 'development'),
+  nodeEnv,
   port: num('PORT', 4000),
   clientUrl: str('CLIENT_URL', 'http://localhost:5173'),
   db: {
@@ -36,7 +38,8 @@ export const env = {
     refreshTtl: str('JWT_REFRESH_TTL', '7d'),
   },
   mail: {
-    mode: str('MAIL_MODE', 'dev'),
+    // dev mode returns reset tokens in API responses and must never reach production.
+    mode: nodeEnv === 'production' && mailMode === 'dev' ? 'smtp' : mailMode,
     host: str('SMTP_HOST'),
     port: num('SMTP_PORT', 587),
     user: str('SMTP_USER'),
@@ -59,18 +62,34 @@ export const env = {
   },
 };
 
+function readSslCa(value) {
+  if (!value) return null;
+  // Vercel and other hosts cannot mount files, so accept an inline PEM too.
+  if (value.includes('BEGIN CERTIFICATE')) return value;
+  if (fs.existsSync(value)) return fs.readFileSync(value);
+  if (env.nodeEnv === 'production') {
+    throw new Error(`DB_SSL_CA was set but the certificate could not be found: ${value}`);
+  }
+  return null;
+}
+
 export function dbSslConfig() {
   if (!env.db.ssl) return undefined;
-  if (env.db.sslCa && fs.existsSync(env.db.sslCa)) {
-    return { ca: fs.readFileSync(env.db.sslCa), rejectUnauthorized: true };
-  }
-  // Remote MySQL-compatible providers (e.g. TiDB Cloud) negotiate TLS even
-  // without a CA bundle. Production deployments should supply DB_SSL_CA.
-  return { rejectUnauthorized: false };
+
+  const ca = readSslCa(env.db.sslCa);
+  if (ca) return { ca, rejectUnauthorized: true };
+
+  // Fail closed in production; providers with private CAs can either supply
+  // DB_SSL_CA or explicitly opt out with DB_SSL_REJECT_UNAUTHORIZED=false.
+  const rejectUnauthorized = env.nodeEnv === 'production'
+    ? bool('DB_SSL_REJECT_UNAUTHORIZED', true)
+    : bool('DB_SSL_REJECT_UNAUTHORIZED', false);
+  return { rejectUnauthorized };
 }
 
 export function assertProductionSecrets() {
-  if (env.nodeEnv === 'production' && !env.jwt.secret) {
-    throw new Error('JWT_SECRET must be set in production');
-  }
+  if (env.nodeEnv !== 'production') return;
+  if (!env.jwt.secret) throw new Error('JWT_SECRET must be set in production');
+  if (env.jwt.secret.length < 32) console.warn('JWT_SECRET is shorter than 32 characters; use a longer random value.');
+  if (!env.mail.host) console.warn('SMTP_HOST is not set; password recovery will be unavailable in production.');
 }

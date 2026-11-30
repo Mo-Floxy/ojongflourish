@@ -39,3 +39,9 @@ test('valid payload passes validation', () => {
   );
   assert.equal(error, undefined);
 });
+
+test('isOneOf allows omitted optional fields but rejects invalid values', () => {
+  const schema = { role: [isOneOf('Role', ['user', 'admin'])] };
+  assert.equal(run(schema, {}), undefined);
+  assert.equal(isOneOf('Role', ['user', 'admin'])('superuser'), 'Role must be one of: user, admin.');
+});

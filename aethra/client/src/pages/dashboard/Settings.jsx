@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router-dom';
 import { ErrorState, LoadingState, PageHeader } from '../../components/common/States';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
+import { applyPreferences, cachePreferences } from '../../lib/preferences';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: UserRound },
@@ -63,12 +64,6 @@ export default function Settings() {
   const [busy, setBusy] = useState('');
   const [loading, setLoading] = useState(true);
 
-  const applyPreferences = useCallback((values) => {
-    document.documentElement.dataset.theme = values.theme || 'midnight';
-    document.documentElement.dataset.accent = values.accent || 'blue';
-    document.documentElement.classList.toggle('nx-reduced-motion', Boolean(values.reducedMotion));
-  }, []);
-
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -81,7 +76,7 @@ export default function Settings() {
         avatarColor: result.user.avatarColor,
       });
       setPrefs(result.preferences);
-      applyPreferences(result.preferences);
+      applyPreferences(cachePreferences(result.preferences));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -132,7 +127,7 @@ export default function Settings() {
       };
       const result = await api('/settings/preferences', { method: 'PATCH', body: payload });
       setPrefs(result.preferences);
-      applyPreferences(result.preferences);
+      applyPreferences(cachePreferences(result.preferences));
       flash('Preferences saved.');
     } catch (err) {
       setError(err.message);

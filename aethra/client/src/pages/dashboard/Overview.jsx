@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
+import AuthenticatedImage from '../../components/common/AuthenticatedImage';
 import { EmptyState, ErrorState, LoadingState, PageHeader } from '../../components/common/States';
 
 const QUICK_ACTIONS = [
@@ -121,7 +122,7 @@ export default function Overview() {
             <div className="nx-overview__images">
               {recentImages.map((image) => (
                 <Link to="/app/images" key={image.id} className="nx-overview__image" title={image.prompt}>
-                  <img src={image.fileUrl} alt={image.prompt.slice(0, 60)} />
+                  <AuthenticatedImage src={image.fileUrl} alt={image.prompt.slice(0, 60)} />
                 </Link>
               ))}
             </div>

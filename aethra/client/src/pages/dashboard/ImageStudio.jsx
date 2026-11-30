@@ -10,6 +10,7 @@ import {
   Trash2,
   WandSparkles,
 } from 'lucide-react';
+import AuthenticatedImage from '../../components/common/AuthenticatedImage';
 import { EmptyState, ErrorState, LoadingState, PageHeader, SetupNotice } from '../../components/common/States';
 import { api, downloadBlob } from '../../lib/api';
 
@@ -177,7 +178,7 @@ export default function ImageStudio() {
               {images.map((image, index) => (
                 <motion.article className={`nx-studio__tile ${image.status === 'failed' ? 'is-failed' : ''}`} key={image.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.04, 0.4) }}>
                   {image.status === 'completed' ? (
-                    <img src={image.fileUrl} alt={image.prompt.slice(0, 80)} loading="lazy" />
+                    <AuthenticatedImage src={image.fileUrl} alt={image.prompt.slice(0, 80)} loading="lazy" />
                   ) : (
                     <div className="nx-studio__tile-failed"><Trash2 size={24} /><span>{image.errorMessage || 'Generation failed'}</span></div>
                   )}

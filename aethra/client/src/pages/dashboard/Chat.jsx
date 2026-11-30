@@ -117,12 +117,17 @@ export default function Chat() {
       setParams({ conversation: String(payload.conversationId) }, { replace: true });
     }
     if (event === 'token') setStreamText((current) => current + payload.token);
-    if (event === 'error') setError(payload.message || 'The response stream failed.');
+    if (event === 'error') {
+      setError(payload.message || 'The response stream failed.');
+      setMessages((current) => current.filter((message) => !message.pending));
+      setStreamText('');
+    }
     if (event === 'done') {
-      setMessages((current) => [
-        ...current.filter((message) => !message.pending),
-        { id: payload.messageId, role: 'assistant', content: payload.content },
-      ]);
+      setMessages((current) => current.map((message) => (
+        message.pending
+          ? { id: payload.messageId, role: 'assistant', content: payload.content }
+          : message
+      )));
       setStreamText('');
     }
   };
@@ -163,8 +168,9 @@ export default function Chat() {
     setError('');
     setStreaming(true);
     setStreamText('');
-    setMessages((current) => current.filter((message) => message.id !== messageId));
-    setMessages((current) => [...current, { role: 'assistant', content: '', pending: true }]);
+    setMessages((current) => current.map((message) => (
+      message.id === messageId ? { role: 'assistant', content: '', pending: true } : message
+    )));
     try {
       await apiStream(`/chat/regenerate/${messageId}`, { onEvent: handleStreamEvent });
       await loadMessages(activeId);

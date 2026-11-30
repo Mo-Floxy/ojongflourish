@@ -89,7 +89,7 @@ async function parseProviderResponse(response, provider) {
   throw new Error('The image provider returned an unsupported response.');
 }
 
-export async function generateImage({ prompt, style, aspectRatio }) {
+export async function generateImage({ prompt, style, aspectRatio, negativePrompt }) {
   if (!imageConfigured()) {
     throw setupRequired(
       'Image generation is not configured yet. Add IMAGE_API_KEY and IMAGE_PROVIDER to server/.env, then restart the server.',
@@ -98,7 +98,12 @@ export async function generateImage({ prompt, style, aspectRatio }) {
   }
 
   const provider = env.image.provider;
-  const finalPrompt = fullPrompt(prompt, style);
+  let finalPrompt = fullPrompt(prompt, style);
+  const avoid = negativePrompt?.trim();
+  // OpenAI image models have no dedicated negative-prompt field.
+  if (avoid && provider !== 'stability' && provider !== 'together') {
+    finalPrompt = `${finalPrompt} (avoid: ${avoid})`;
+  }
   const size = RATIO_SIZES[aspectRatio] || RATIO_SIZES['1:1'];
   const model = env.image.model;
 
@@ -113,7 +118,10 @@ export async function generateImage({ prompt, style, aspectRatio }) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        text_prompts: [{ text: finalPrompt, weight: 1 }],
+        text_prompts: [
+          { text: finalPrompt, weight: 1 },
+          ...(avoid ? [{ text: avoid, weight: -1 }] : []),
+        ],
         width: size.width,
         height: size.height,
         samples: 1,
@@ -131,6 +139,7 @@ export async function generateImage({ prompt, style, aspectRatio }) {
       body: JSON.stringify({
         model,
         prompt: finalPrompt,
+        ...(avoid ? { negative_prompt: avoid } : {}),
         width: size.width,
         height: size.height,
         n: 1,

@@ -107,13 +107,13 @@ router.post(
   asyncHandler(async (req, res) => {
     const tokenHash = hashToken(req.body.refreshToken);
     const record = await queryOne(
-      `SELECT rt.id AS token_id, rt.user_id, u.id, u.first_name, u.last_name, u.email, u.avatar_color, u.role
+      `SELECT rt.id AS token_id, rt.user_id, u.id, u.first_name, u.last_name, u.email, u.avatar_color, u.role, u.is_active
        FROM refresh_tokens rt
        JOIN users u ON u.id = rt.user_id
        WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > NOW()`,
       [tokenHash],
     );
-    if (!record) throw unauthorized('Refresh token is invalid or expired.', 'INVALID_REFRESH_TOKEN');
+    if (!record || !record.is_active) throw unauthorized('Refresh token is invalid or expired.', 'INVALID_REFRESH_TOKEN');
 
     const tokens = await withTransaction(async (connection) => {
       await connection.execute('UPDATE refresh_tokens SET revoked_at = NOW() WHERE id = ?', [record.token_id]);
@@ -176,7 +176,7 @@ router.post(
     const response = {
       message: 'If an account exists for that email, a reset link has been prepared.',
     };
-    if (env.mail.mode === 'dev') {
+    if (env.mail.mode === 'dev' && env.nodeEnv !== 'production') {
       // Local development only: the token is returned so the flow can be tested
       // without an SMTP server. Always present (null when no account matched).
       response.devResetToken = devToken;

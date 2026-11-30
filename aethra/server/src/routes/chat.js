@@ -39,13 +39,14 @@ async function prepareConversation(userId, conversationId, firstContent) {
   };
 }
 
-async function streamTurn(req, res, conversation, isNew = false) {
+async function streamTurn(req, res, conversation, { isNew = false, beforeMessageId = null } = {}) {
   const history = await query(
     `SELECT role, content FROM messages
      WHERE conversation_id = ?
+     ${beforeMessageId ? 'AND id < ?' : ''}
      ORDER BY created_at DESC, id DESC
      LIMIT ${MAX_HISTORY}`,
-    [conversation.id],
+    beforeMessageId ? [conversation.id, beforeMessageId] : [conversation.id],
   );
   const messages = [
     { role: 'system', content: 'You are AETHRA, a thoughtful, capable personal AI assistant. Be clear, concise and genuinely helpful.' },
@@ -193,7 +194,7 @@ router.post(
       [conversation.id, req.user.id, 'user', content],
     );
 
-    await streamTurn(req, res, conversation, isNew);
+    await streamTurn(req, res, conversation, { isNew });
   }),
 );
 
@@ -221,10 +222,11 @@ router.post(
     );
     if (!userMessage) throw badRequest('There is no earlier message to regenerate.', 'NO_SOURCE_MESSAGE');
 
-    await query('DELETE FROM messages WHERE conversation_id = ? AND id >= ?', [assistant.conversation_id, assistant.id]);
+    // Replace only this reply; newer turns in the conversation stay intact.
+    await query('DELETE FROM messages WHERE id = ?', [assistant.id]);
 
     const conversation = await ownedConversation(assistant.conversation_id, req.user.id);
-    await streamTurn(req, res, conversation);
+    await streamTurn(req, res, conversation, { beforeMessageId: assistant.id });
   }),
 );
 

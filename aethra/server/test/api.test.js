@@ -25,6 +25,15 @@ test('unknown API routes return a structured 404', async () => {
   assert.equal(body.error.code, 'ROUTE_NOT_FOUND');
 });
 
+test('responses include a restrictive content security policy', async () => {
+  const response = await fetch(`${baseUrl}/api/does-not-exist`);
+  const csp = response.headers.get('content-security-policy');
+
+  assert.match(csp, /default-src 'self'/);
+  assert.match(csp, /script-src 'self'/);
+  assert.match(csp, /img-src 'self' data: blob:/);
+});
+
 test('register validates input before touching the database', async () => {
   const response = await fetch(`${baseUrl}/api/auth/register`, {
     method: 'POST',

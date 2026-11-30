@@ -20,6 +20,13 @@ export function clearTokens() {
   localStorage.removeItem(REFRESH_KEY);
 }
 
+/** Convert a server-provided file URL into the path expected by api(). */
+export function toApiPath(path) {
+  const prefix = `${BASE_URL}/`;
+  if (path.startsWith(prefix)) return path.slice(BASE_URL.length);
+  return path.replace(/^\/api\/?/, '');
+}
+
 export class ApiError extends Error {
   constructor(status, message, code, details) {
     super(message);
@@ -101,16 +108,23 @@ export async function api(path, options = {}) {
  * named events such as start, token, done and error.
  */
 export async function apiStream(path, { body, onEvent, signal } = {}) {
-  const token = getAccessToken();
-  const response = await fetch(`${BASE_URL}${path}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify(body || {}),
-    signal,
-  });
+  const request = () => {
+    const token = getAccessToken();
+    return fetch(`${BASE_URL}${path}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(body || {}),
+      signal,
+    });
+  };
+
+  let response = await request();
+  if (response.status === 401) {
+    if (await refreshSession()) response = await request();
+  }
 
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
