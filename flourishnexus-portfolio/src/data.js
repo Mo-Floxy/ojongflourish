@@ -137,7 +137,7 @@ export const PROJECTS = [
     id: 'jobhive',
     name: 'JobHive',
     subtitle: 'Modern Job Marketplace',
-    description: 'A full job marketplace with advanced search, saved roles, application tracking, job alerts, company discovery, and an employer suite for posting jobs and reviewing applicants.',
+    description: 'A full job marketplace with smart matching, saved roles, application tracking, job alerts, a resume and interview toolkit, and an employer suite for posting jobs and reviewing applicants.',
     tags: ['React', 'Vite', 'Bootstrap', 'Framer Motion'],
     categories: ['Web Apps'],
     image: jobhive,

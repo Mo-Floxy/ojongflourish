@@ -3,9 +3,10 @@ import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, BellPlus, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import JobCard from '../components/JobCard.jsx';
+import { matchScore } from '../utils/career.js';
 
 export default function Jobs() {
-  const { jobs, saved, addAlert } = useApp();
+  const { jobs, saved, addAlert, candidateProfile } = useApp();
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState(sp.get('q') || '');
   const [location, setLocation] = useState(sp.get('location') || 'All locations');
@@ -45,11 +46,12 @@ export default function Jobs() {
       const hay = [j.title,j.company,j.location,j.category,j.level,...j.tags].join(' ').toLowerCase();
       return !q.trim() || hay.includes(q.toLowerCase());
     });
-    if (sort === 'salary') list.sort((a,b)=>b.salaryMax-a.salaryMax);
+    if (sort === 'match') list.sort((a,b)=>matchScore(b,candidateProfile)-matchScore(a,candidateProfile) || a.postedDays-b.postedDays);
+    else if (sort === 'salary') list.sort((a,b)=>b.salaryMax-a.salaryMax);
     else if (sort === 'company') list.sort((a,b)=>a.company.localeCompare(b.company));
     else list.sort((a,b)=>a.postedDays-b.postedDays);
     return list;
-  }, [jobs, saved, savedOnly, location, category, type, level, remoteOnly, minSalary, q, sort]);
+  }, [jobs, saved, savedOnly, location, category, type, level, remoteOnly, minSalary, q, sort, candidateProfile]);
 
   const clear = () => { setQ(''); setLocation('All locations'); setCategory('All'); setType('All'); setLevel('All'); setRemoteOnly(false); setSavedOnly(false); setSort('recent'); setMinSalary(0); };
   const createAlert = () => { addAlert({ q, location, category, type, level, remoteOnly, minSalary }); setAlertMsg('Alert saved to your dashboard.'); setTimeout(()=>setAlertMsg(''), 2500); };
@@ -65,7 +67,7 @@ export default function Jobs() {
         <label className="filter"><span>Type</span><select value={type} onChange={e=>setType(e.target.value)}>{types.map(v=><option key={v}>{v}</option>)}</select></label>
         <label className="filter"><span>Level</span><select value={level} onChange={e=>setLevel(e.target.value)}>{levels.map(v=><option key={v}>{v}</option>)}</select></label>
         <label className="filter"><span>Min salary</span><select value={minSalary} onChange={e=>setMinSalary(Number(e.target.value))}>{[0,1000,2000,3000,4000].map(v=><option key={v} value={v}>{v===0?'Any':`$${v.toLocaleString()}+/mo`}</option>)}</select></label>
-        <label className="filter"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Most recent</option><option value="salary">Highest salary</option><option value="company">Company</option></select></label>
+        <label className="filter"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Most recent</option><option value="match">Best match</option><option value="salary">Highest salary</option><option value="company">Company</option></select></label>
         <label className="filter-toggle"><input type="checkbox" checked={remoteOnly} onChange={e=>setRemoteOnly(e.target.checked)}/> <span>Remote only</span></label>
         <label className="filter-toggle"><input type="checkbox" checked={savedOnly} onChange={e=>setSavedOnly(e.target.checked)}/> <span>Saved only</span></label>
         <button className="clear-btn" onClick={createAlert}><BellPlus size={14}/> Save alert</button>

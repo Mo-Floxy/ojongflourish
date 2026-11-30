@@ -3,15 +3,17 @@ import { Link, useParams } from 'react-router-dom';
 import { MapPin, Clock, DollarSign, Building2, CheckCircle2, ArrowLeft, Send, Bookmark, BookmarkCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import JobCard from '../components/JobCard.jsx';
+import { matchLabel, matchScore } from '../utils/career.js';
 
 export default function JobDetails() {
   const { id } = useParams();
-  const { jobs, saved, toggleSave, applyToJob, applications, user, markRecent } = useApp();
+  const { jobs, saved, toggleSave, applyToJob, applications, user, markRecent, candidateProfile } = useApp();
   const job = jobs.find(j => j.id === id);
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: user?.name || '', email: user?.email || '', note: '' });
+  const [form, setForm] = useState({ name: user?.name || candidateProfile.fullName || '', email: user?.email || candidateProfile.email || '', note: '' });
   useEffect(() => { if (job) markRecent(job.id); }, [job?.id]);
   useEffect(() => { if (user) setForm(f => ({ ...f, name: f.name || user.name, email: f.email || user.email })); }, [user]);
+  const score = job ? matchScore(job, candidateProfile) : 0;
   const related = useMemo(() => jobs.filter(j => j.id !== id && (j.category === job?.category || j.company === job?.company)).slice(0, 3), [jobs, id, job]);
   const applied = applications.some(a => a.jobId === id);
   if (!job) return <section className="section"><div className="container empty-state"><h3>Job not found</h3><p>The role you’re looking for doesn’t exist.</p><Link to="/jobs" className="btn btn-hive">Browse jobs</Link></div></section>;
@@ -29,6 +31,7 @@ export default function JobDetails() {
           <div className="detail-meta">
             <span><MapPin size={15}/> {job.location}</span><span><Clock size={15}/> {job.posted}</span><span><DollarSign size={15}/> {job.salary}</span><span className="tag tag-remote">{job.type}</span>{job.remote && <span className="tag tag-remote">Remote</span>}
           </div>
+          {score > 0 && <div className="match-callout"><span className="match-badge">{score}%</span><p><strong>{matchLabel(score)}</strong> based on your profile skills and preferences. <Link to="/career/profile" className="inline-link">Tune profile</Link></p></div>}
           <p className="detail-desc">{job.description}</p>
           <div className="detail-section"><h3>Responsibilities</h3><ul className="check-list">{job.responsibilities.map(r=><li key={r}><CheckCircle2 size={16}/><span>{r}</span></li>)}</ul></div>
           <div className="detail-section"><h3>Requirements</h3><ul className="check-list">{job.requirements.map(r=><li key={r}><CheckCircle2 size={16}/><span>{r}</span></li>)}</ul></div>

@@ -14,7 +14,7 @@ export default function Footer() {
             <a href="https://x.com" aria-label="Twitter" target="_blank" rel="noreferrer"><Twitter size={18} /></a>
           </div>
         </div>
-        <div className="footer-col"><h4>Candidates</h4><Link to="/jobs">Browse jobs</Link><Link to="/jobs?saved=1">Saved jobs</Link><Link to="/dashboard">Dashboard</Link></div>
+        <div className="footer-col"><h4>Candidates</h4><Link to="/jobs">Browse jobs</Link><Link to="/jobs?saved=1">Saved jobs</Link><Link to="/dashboard">Dashboard</Link><Link to="/career">Career tools</Link></div>
         <div className="footer-col"><h4>Companies</h4><Link to="/companies">Companies</Link><Link to="/jobs">Open roles</Link><Link to="/auth">Sign in</Link></div>
         <div className="footer-col"><h4>Project</h4><p>Designed & built by Ojong Flourish.</p><p className="footer-small">Portfolio demo with local persistence.</p></div>
       </div>

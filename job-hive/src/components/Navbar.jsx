@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BriefcaseBusiness, Bookmark, LayoutDashboard, Menu, X, LogIn, LogOut, Building2 } from 'lucide-react';
+import { BriefcaseBusiness, Bookmark, LayoutDashboard, Menu, X, LogIn, LogOut, Building2, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 
 export default function Navbar() {
@@ -18,6 +18,7 @@ export default function Navbar() {
           <L to="/jobs">Find Jobs</L>
           <L to="/companies">Companies</L>
           <L to="/dashboard"><span className="inline-flex"><LayoutDashboard size={15}/> Dashboard</span></L>
+          <L to="/career"><span className="inline-flex"><Sparkles size={15}/> Career tools</span></L>
           <L to="/employer"><span className="inline-flex"><Building2 size={15}/> For employers</span></L>
           <Link to="/jobs?saved=1" className="saved-pill" onClick={close}><Bookmark size={16}/> Saved <span className="saved-count">{saved.length}</span></Link>
           {employer ? (

@@ -13,6 +13,10 @@ import EmployerAuth from './pages/EmployerAuth.jsx';
 import PostJob from './pages/PostJob.jsx';
 import Applicants from './pages/Applicants.jsx';
 import CompanyProfile from './pages/CompanyProfile.jsx';
+import Career from './pages/Career.jsx';
+import ProfileBuilder from './pages/ProfileBuilder.jsx';
+import ResumeBuilder from './pages/ResumeBuilder.jsx';
+import InterviewPrep from './pages/InterviewPrep.jsx';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -38,6 +42,10 @@ export default function App() {
           <Route path="/employer/post" element={<PostJob />} />
           <Route path="/employer/applicants" element={<Applicants />} />
           <Route path="/employer/profile" element={<CompanyProfile />} />
+          <Route path="/career" element={<Career />} />
+          <Route path="/career/profile" element={<ProfileBuilder />} />
+          <Route path="/career/resume" element={<ResumeBuilder />} />
+          <Route path="/career/interview" element={<InterviewPrep />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
