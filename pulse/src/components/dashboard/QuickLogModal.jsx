@@ -24,11 +24,13 @@ const intensities = [
   { value: 'strong', label: 'Strong', factor: 10 },
 ]
 
-export default function QuickLogModal({ open, onClose, onAdd }) {
+export default function QuickLogModal({ open, onClose, onAdd, canSave = false }) {
   const firstField = useRef(null)
   const [type, setType] = useState('strength')
   const [duration, setDuration] = useState(30)
   const [intensity, setIntensity] = useState('steady')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!open) return undefined
@@ -38,7 +40,7 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
     firstField.current?.focus()
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape' && !saving) onClose()
     }
     window.addEventListener('keydown', onKeyDown)
 
@@ -46,30 +48,43 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [open, onClose])
+  }, [open, onClose, saving])
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    setError('')
+
     const option = quickAddOptions.find((item) => item.value === type)
     const effort = intensities.find((item) => item.value === intensity)
     const minutes = Number(duration)
 
-    onAdd({
-      id: `local-${Date.now()}`,
-      icon: option.icon,
-      title: titles[type],
-      meta: `${effort.label} pace · session preview`,
-      when: `Just now, ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`,
-      duration: `${minutes} min`,
-      calories: `${Math.round(minutes * effort.factor)} kcal`,
-      tone: tones[type],
-      isNew: true,
-    })
+    setSaving(true)
+    try {
+      await onAdd({
+        id: `entry-${Date.now()}`,
+        type,
+        icon: option.icon,
+        title: titles[type],
+        meta: `${effort.label} pace · ${canSave ? 'workout' : 'session preview'}`,
+        when: `Just now, ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`,
+        duration: `${minutes} min`,
+        calories: `${Math.round(minutes * effort.factor)} kcal`,
+        durationMin: minutes,
+        caloriesValue: Math.round(minutes * effort.factor),
+        effort: effort.value,
+        tone: tones[type],
+        isNew: true,
+      })
 
-    setType('strength')
-    setDuration(30)
-    setIntensity('steady')
-    onClose()
+      setType('strength')
+      setDuration(30)
+      setIntensity('steady')
+      onClose()
+    } catch (submitError) {
+      setError(submitError.message || 'Could not save this entry. Please try again.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -82,7 +97,7 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) onClose()
+            if (event.target === event.currentTarget && !saving) onClose()
           }}
         >
           <motion.div
@@ -97,10 +112,16 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
           >
             <div className="dash-modal__head">
               <div>
-                <span className="eyebrow">Local preview</span>
+                <span className="eyebrow">{canSave ? 'Saved entry' : 'Local preview'}</span>
                 <h2 id="log-title">Log an activity</h2>
               </div>
-              <button type="button" className="dash-modal__close" onClick={onClose} aria-label="Close activity form">
+              <button
+                type="button"
+                className="dash-modal__close"
+                onClick={onClose}
+                aria-label="Close activity form"
+                disabled={saving}
+              >
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
@@ -113,6 +134,7 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
                   ref={firstField}
                   value={type}
                   onChange={(event) => setType(event.target.value)}
+                  disabled={saving}
                 >
                   {quickAddOptions.map((option) => (
                     <option value={option.value} key={option.value}>{option.label}</option>
@@ -131,6 +153,7 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
                   value={duration}
                   onChange={(event) => setDuration(event.target.value)}
                   required
+                  disabled={saving}
                 />
               </div>
 
@@ -145,6 +168,7 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
                         value={item.value}
                         checked={intensity === item.value}
                         onChange={() => setIntensity(item.value)}
+                        disabled={saving}
                       />
                       {item.label}
                     </label>
@@ -152,11 +176,21 @@ export default function QuickLogModal({ open, onClose, onAdd }) {
                 </div>
               </fieldset>
 
-              <p className="dash-modal__hint">This preview entry is not saved to your account.</p>
+              {error && <p className="dash-modal__error" role="alert">{error}</p>}
+
+              <p className="dash-modal__hint">
+                {canSave
+                  ? 'This entry will be saved to your PULSE account and included in your totals.'
+                  : 'Database not connected yet — this entry stays in this browser session only.'}
+              </p>
 
               <div className="dash-modal__actions">
-                <Button type="button" variant="outline-dark" onClick={onClose}>Cancel</Button>
-                <Button type="submit" variant="lime" icon={Plus}>Add to preview</Button>
+                <Button type="button" variant="outline-dark" onClick={onClose} disabled={saving}>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="lime" icon={Plus} disabled={saving}>
+                  {saving ? 'Saving…' : canSave ? 'Save activity' : 'Add to preview'}
+                </Button>
               </div>
             </form>
           </motion.div>

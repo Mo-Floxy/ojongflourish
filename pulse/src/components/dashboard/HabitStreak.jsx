@@ -1,7 +1,7 @@
 import { Check, Flame } from 'lucide-react'
 import Reveal from '../Reveal.jsx'
 
-export default function HabitStreak({ days }) {
+export default function HabitStreak({ days, streak = 12, live = false }) {
   const completed = days.filter((day) => day.complete).length
 
   return (
@@ -10,10 +10,10 @@ export default function HabitStreak({ days }) {
         <div>
           <span className="eyebrow">Consistency</span>
           <h2>Habit streak</h2>
-          <p>Sample check-ins this week.</p>
+          <p>{live ? 'Check-ins saved to your account.' : 'Sample check-ins this week.'}</p>
         </div>
         <span className="dash-streak-badge">
-          <Flame size={15} aria-hidden="true" /> 12 days
+          <Flame size={15} aria-hidden="true" /> {streak} days
         </span>
       </div>
 

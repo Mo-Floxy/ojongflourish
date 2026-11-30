@@ -1,7 +1,7 @@
-# PULSE — Phases 1, 2 & 3
+# PULSE — Phases 1, 2, 3 & 4
 
 Premium wellness and fitness platform with a complete Phase 1 homepage, a Phase 2 full-stack
-authentication layer, and a Phase 3 personal dashboard preview.
+authentication layer, a Phase 3 personal dashboard, and a Phase 4 real tracking API.
 
 **Tagline:** Move Better. Live Stronger.
 
@@ -29,6 +29,17 @@ authentication layer, and a Phase 3 personal dashboard preview.
 - Quick links to all feature previews and account settings
 - Clearly labeled sample data, with no false claim of saved progress
 
+## Phase 4 included
+
+- MySQL tables for goals, workouts, meals, hydration, habits, check-ins, sleep and weight
+- Protected `/api/tracking/*` routes with per-user ownership checks
+- Aggregated `/api/tracking/summary` endpoint for week and month dashboard views
+- Validation helpers for text, numbers, dates, date-times and fixed choices
+- Dashboard automatically switches from sample data to saved data once anything is logged
+- Quick activity logging saves to MySQL through an authenticated request
+- Clear empty and unavailable states when MySQL is not configured
+- All existing endpoints remain backwards compatible; no new environment variables required
+
 ## Setup
 
 ```bash
@@ -38,7 +49,7 @@ cp .env.example .env
 
 Fill in `.env` with your MySQL credentials and a long `JWT_SECRET`.
 
-Create the database and table:
+Create the database and all tables:
 
 ```bash
 npm run db:setup
@@ -101,7 +112,7 @@ pulse/
 ├── server/
 │   ├── app.js                # Express app
 │   ├── index.js              # Local API server
-│   ├── setup-db.js           # Creates pulse_db and users table
+│   ├── setup-db.js           # Creates pulse_db and all tracking tables
 │   ├── schema.sql
 │   ├── routes/
 │   ├── middleware/
@@ -112,7 +123,7 @@ pulse/
 │   ├── components/
 │   ├── context/AuthContext.jsx
 │   ├── data/
-│   ├── lib/api.js
+│   ├── lib/api.js, tracking.js
 │   ├── pages/
 │   ├── styles/
 │   ├── App.jsx
@@ -124,9 +135,10 @@ pulse/
 
 ## Roadmap status
 
-Phases 1, 2 and 3 are implemented. The dashboard currently runs on clearly labeled sample data.
-Real workout, nutrition, hydration, habit, sleep and analytics tracking remain planned for the next
-phase.
+Phases 1 through 4 are implemented. The dashboard shows clearly labeled sample data until MySQL is
+configured and the first entry is logged, then automatically switches to saved per-user data.
+Dedicated UI screens for nutrition, hydration, habits, sleep and weight entry are the next step;
+their authenticated APIs already exist and are documented above.
 
-Photography is bundled locally from Unsplash. Dashboard data and testimonials on the marketing
-homepage are illustrative samples, not real user information.
+Photography is bundled locally from Unsplash. Marketing testimonials and any unauthenticated preview
+data are illustrative samples, not real user information.

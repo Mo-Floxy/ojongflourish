@@ -8,6 +8,7 @@ import helmet from 'helmet'
 import rateLimit from 'express-rate-limit'
 import authRoutes from './routes/auth.js'
 import profileRoutes from './routes/profile.js'
+import trackingRoutes from './routes/tracking.js'
 import { healthCheck } from './db.js'
 import { ApiError, asyncHandler } from './utils/http.js'
 
@@ -46,6 +47,7 @@ app.get(
 
 app.use('/api/auth', authRoutes)
 app.use('/api/profile', profileRoutes)
+app.use('/api/tracking', trackingRoutes)
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API route not found.' })

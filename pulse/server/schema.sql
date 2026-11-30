@@ -15,3 +15,105 @@ CREATE TABLE IF NOT EXISTS users (
   PRIMARY KEY (id),
   UNIQUE KEY users_email_unique (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS user_goals (
+  user_id INT UNSIGNED NOT NULL,
+  move_goal_min INT UNSIGNED NOT NULL DEFAULT 60,
+  hydration_goal_ml INT UNSIGNED NOT NULL DEFAULT 2400,
+  sleep_goal_min DECIMAL(4,1) NOT NULL DEFAULT 8.0,
+  calorie_goal INT UNSIGNED NOT NULL DEFAULT 2200,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id),
+  CONSTRAINT fk_goals_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS workouts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  activity_type VARCHAR(40) NOT NULL,
+  title VARCHAR(80) NOT NULL,
+  duration_min INT UNSIGNED NOT NULL,
+  calories INT UNSIGNED NOT NULL DEFAULT 0,
+  effort VARCHAR(16) NOT NULL DEFAULT 'steady',
+  performed_at DATETIME NOT NULL,
+  note VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_workouts_user_date (user_id, performed_at),
+  CONSTRAINT fk_workouts_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS meals (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  meal_type VARCHAR(24) NOT NULL,
+  foods VARCHAR(255) NOT NULL,
+  calories INT UNSIGNED NOT NULL DEFAULT 0,
+  protein_g DECIMAL(6,1) NOT NULL DEFAULT 0,
+  carbs_g DECIMAL(6,1) NOT NULL DEFAULT 0,
+  fat_g DECIMAL(6,1) NOT NULL DEFAULT 0,
+  logged_at DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_meals_user_date (user_id, logged_at),
+  CONSTRAINT fk_meals_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS hydration_entries (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  amount_ml INT UNSIGNED NOT NULL,
+  logged_at DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_hydration_user_date (user_id, logged_at),
+  CONSTRAINT fk_hydration_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS habits (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  tone VARCHAR(16) NOT NULL DEFAULT 'emerald',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_habits_user (user_id),
+  CONSTRAINT fk_habits_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS habit_checkins (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  habit_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  checkin_date DATE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY habit_checkins_unique (habit_id, checkin_date),
+  KEY idx_checkins_user_date (user_id, checkin_date),
+  CONSTRAINT fk_checkins_habit FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE,
+  CONSTRAINT fk_checkins_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sleep_entries (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  hours DECIMAL(4,1) NOT NULL,
+  quality VARCHAR(16) NOT NULL DEFAULT 'good',
+  logged_at DATE NOT NULL,
+  note VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_sleep_user_date (user_id, logged_at),
+  CONSTRAINT fk_sleep_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS weight_entries (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  kg DECIMAL(6,2) NOT NULL,
+  logged_at DATE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_weight_user_date (user_id, logged_at),
+  CONSTRAINT fk_weight_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

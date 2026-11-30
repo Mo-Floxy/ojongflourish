@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CalendarDays, Info, Plus } from 'lucide-react'
 import Button from '../components/Button.jsx'
@@ -11,23 +11,58 @@ import QuickLogModal from '../components/dashboard/QuickLogModal.jsx'
 import WeeklyActivity from '../components/dashboard/WeeklyActivity.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import {
-  goals,
-  habits,
+  goals as sampleGoals,
+  habits as sampleHabits,
   initialActivities,
   periodOptions,
   quickActions,
   sampleByPeriod,
 } from '../data/dashboardSample.js'
+import { getTrackingSummary, logWorkout } from '../lib/tracking.js'
 
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user, status: authStatus } = useAuth()
   const [period, setPeriod] = useState('week')
-  const [activities, setActivities] = useState(initialActivities)
+  const [apiStatus, setApiStatus] = useState('loading')
+  const [apiSummary, setApiSummary] = useState(null)
+  const [localActivities, setLocalActivities] = useState([])
   const [modalOpen, setModalOpen] = useState(false)
   const [notice, setNotice] = useState('')
 
   const closeModal = useCallback(() => setModalOpen(false), [])
-  const data = sampleByPeriod[period]
+
+  useEffect(() => {
+    if (authStatus !== 'ready' || !user) {
+      setApiStatus('unavailable')
+      setApiSummary(null)
+      return undefined
+    }
+
+    let active = true
+    setApiStatus('loading')
+
+    getTrackingSummary(period)
+      .then((data) => {
+        if (!active) return
+        setApiSummary(data)
+        setApiStatus('ready')
+      })
+      .catch(() => {
+        if (!active) return
+        setApiSummary(null)
+        setApiStatus('unavailable')
+      })
+
+    return () => {
+      active = false
+    }
+  }, [period, authStatus, user?.id])
+
+  const canSave = apiStatus === 'ready'
+  const isLive = canSave && Boolean(apiSummary?.hasData)
+  const sample = sampleByPeriod[period]
+  const data = isLive ? apiSummary : sample
+  const activities = [...localActivities, ...(data.activities || initialActivities)]
   const firstName = user?.name?.split(' ')[0] || 'friend'
 
   const hour = new Date().getHours()
@@ -38,10 +73,47 @@ export default function Dashboard() {
     day: 'numeric',
   }).format(new Date())
 
-  const handleAdd = (activity) => {
-    setActivities((current) => [activity, ...current])
+  const refreshSummary = useCallback(async () => {
+    const refreshed = await getTrackingSummary(period)
+    setApiSummary(refreshed)
+  }, [period])
+
+  const handleAdd = async (activity) => {
+    if (canSave) {
+      await logWorkout({
+        activityType: activity.type,
+        title: activity.title,
+        durationMin: activity.durationMin,
+        calories: activity.caloriesValue,
+        effort: activity.effort,
+        performedAt: new Date().toISOString(),
+      })
+      await refreshSummary()
+      setNotice('Workout saved to your account and added to your totals.')
+      return
+    }
+
+    setLocalActivities((current) => [activity, ...current])
     setNotice('Added to this preview only — nothing was saved to your account.')
   }
+
+  const noticeContent = isLive
+    ? {
+        title: 'LIVE DATA · SAVED TO YOUR ACCOUNT',
+        text: 'These numbers come from the activities you have logged in PULSE.',
+        badge: 'Live data',
+      }
+    : canSave
+      ? {
+          title: 'NO ACTIVITY YET · SAMPLE PREVIEW',
+          text: 'Log your first activity to replace these samples with your own progress.',
+          badge: 'Ready to track',
+        }
+      : {
+          title: 'SAMPLE DATA · ILLUSTRATIVE ONLY',
+          text: 'Metrics below are a preview. Real tracking connects when MySQL is configured.',
+          badge: 'Phase 04 preview',
+        }
 
   return (
     <section className="dashboard-page">
@@ -49,7 +121,7 @@ export default function Dashboard() {
       <div className="container">
         <Reveal className="dashboard-intro">
           <div>
-            <span className="eyebrow eyebrow--lime">Your dashboard · Phase 03</span>
+            <span className="eyebrow eyebrow--lime">Your dashboard · Phase 04</span>
             <h1>{greeting}, {firstName}.</h1>
             <p>One calm place to see your movement, fuel, hydration and recovery at a glance.</p>
           </div>
@@ -77,13 +149,13 @@ export default function Dashboard() {
           </div>
         </Reveal>
 
-        <Reveal className="dashboard-notice" delay={0.04}>
+        <Reveal className={`dashboard-notice${isLive ? ' dashboard-notice--live' : ''}`} delay={0.04}>
           <span className="dashboard-notice__icon" aria-hidden="true"><Info size={19} /></span>
           <div>
-            <strong>SAMPLE DATA · ILLUSTRATIVE ONLY</strong>
-            <span>Metrics below are a preview. Real tracking tools connect in the next phase.</span>
+            <strong>{noticeContent.title}</strong>
+            <span>{noticeContent.text}</span>
           </div>
-          <span className="demo-badge">Phase 03 preview</span>
+          <span className="demo-badge">{noticeContent.badge}</span>
         </Reveal>
 
         {notice && (
@@ -94,7 +166,7 @@ export default function Dashboard() {
 
         <div className="dash-metrics">
           {data.metrics.map((metric, index) => (
-            <MetricCard key={metric.label} {...metric} delay={index * 0.05} />
+            <MetricCard key={metric.key || metric.label} {...metric} delay={index * 0.05} />
           ))}
         </div>
 
@@ -103,16 +175,16 @@ export default function Dashboard() {
             <WeeklyActivity chart={data.chart} />
           </div>
           <div className="col-xl-4">
-            <GoalProgress goals={goals} />
+            <GoalProgress goals={data.goals || sampleGoals} />
           </div>
         </div>
 
         <div className="row g-4 dash-panels-row">
           <div className="col-xl-7">
-            <ActivityFeed activities={activities} />
+            <ActivityFeed activities={activities} live={isLive} />
           </div>
           <div className="col-xl-5">
-            <HabitStreak days={habits} />
+            <HabitStreak days={data.habits || sampleHabits} streak={data.streak || 12} live={isLive} />
           </div>
         </div>
 
@@ -121,7 +193,11 @@ export default function Dashboard() {
             <div>
               <span className="eyebrow">Go deeper</span>
               <h2>Explore your tools</h2>
-              <p>Each area opens its Phase 1 preview while the full tools are being built.</p>
+              <p>
+                {canSave
+                  ? 'Log meals, water, habits and sleep to make every card your own.'
+                  : 'Each area opens its Phase 1 preview while the full tools are being connected.'}
+              </p>
             </div>
             <Link to="/account" className="dash-quick__account">
               Account settings <ArrowUpRight size={16} aria-hidden="true" />
@@ -142,7 +218,12 @@ export default function Dashboard() {
         </Reveal>
       </div>
 
-      <QuickLogModal open={modalOpen} onClose={closeModal} onAdd={handleAdd} />
+      <QuickLogModal
+        open={modalOpen}
+        onClose={closeModal}
+        onAdd={handleAdd}
+        canSave={canSave}
+      />
     </section>
   )
 }
