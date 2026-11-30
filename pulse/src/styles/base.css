@@ -315,6 +315,16 @@ h2 em {
   color: var(--white);
 }
 
+.pulse-btn--outline-dark {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.pulse-btn--outline-dark:hover {
+  background: var(--forest);
+  color: var(--white);
+}
+
 .pulse-btn--link-dark {
   min-height: auto;
   padding: 0;

@@ -1,115 +1,168 @@
 import { useState } from 'react'
-import { ArrowUpRight, Activity, Apple, Repeat2 } from 'lucide-react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Activity, Apple, ArrowUpRight, LoaderCircle, Repeat2 } from 'lucide-react'
+import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
-import Reveal from '../components/Reveal.jsx'
+import FormMessage from '../components/FormMessage.jsx'
+import PasswordField from '../components/PasswordField.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const focuses = [
-  {
-    value: 'move',
-    label: 'Move better',
-    icon: Activity,
-    text: 'Strength, mobility and workouts that fit your week.',
-  },
-  {
-    value: 'fuel',
-    label: 'Eat smarter',
-    icon: Apple,
-    text: 'Simple meal logging, macros and hydration habits.',
-  },
-  {
-    value: 'restore',
-    label: 'Build routines',
-    icon: Repeat2,
-    text: 'Daily habits, better sleep and steady recovery.',
-  },
+  { value: 'move', label: 'Move better', icon: Activity },
+  { value: 'fuel', label: 'Eat smarter', icon: Apple },
+  { value: 'restore', label: 'Build routines', icon: Repeat2 },
 ]
 
 export default function GetStarted() {
-  const [focus, setFocus] = useState('move')
-  const [submitted, setSubmitted] = useState(false)
+  const { user, status, register } = useAuth()
+  const navigate = useNavigate()
+  const [values, setValues] = useState({
+    name: '',
+    email: '',
+    focus: 'move',
+    password: '',
+    confirmPassword: '',
+  })
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [details, setDetails] = useState([])
 
-  const selected = focuses.find((item) => item.value === focus)
+  if (status === 'ready' && user) return <Navigate to="/account" replace />
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+    setDetails([])
+
+    if (values.password !== values.confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+
+    setBusy(true)
+    try {
+      await register({
+        name: values.name,
+        email: values.email,
+        focus: values.focus,
+        password: values.password,
+      })
+      navigate('/account', { replace: true })
+    } catch (requestError) {
+      setError(requestError.message)
+      setDetails(requestError.details || [])
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
-    <>
-      <section className="page-hero page-hero--compact">
-        <div className="page-hero__glow" aria-hidden="true" />
-        <div className="container">
-          <Reveal className="page-hero__inner">
-            <span className="eyebrow eyebrow--lime">Get started · Phase 1 preview</span>
-            <h1>Where would you like to begin?</h1>
-            <p>
-              Choose a focus to preview the PULSE experience. This is a local demo interaction — no
-              account is created and nothing is sent anywhere.
-            </p>
-          </Reveal>
+    <AuthLayout
+      eyebrow="Create your account"
+      title="Start your PULSE journey."
+      subtitle="Set up your private space in a minute. Your focus can change whenever you do."
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <div className="auth-field">
+          <label htmlFor="register-name">Full name</label>
+          <input
+            id="register-name"
+            type="text"
+            name="name"
+            autoComplete="name"
+            placeholder="Your name"
+            value={values.name}
+            onChange={(event) => setValues({ ...values, name: event.target.value })}
+            minLength="2"
+            maxLength="80"
+            required
+          />
         </div>
-      </section>
 
-      <section className="starter section">
-        <div className="container">
-          <Reveal className="starter__card">
-            <form
-              onSubmit={(event) => {
-                event.preventDefault()
-                setSubmitted(true)
-              }}
-            >
-              <fieldset>
-                <legend>Choose your starting focus</legend>
-                <div className="row g-3 mt-2">
-                  {focuses.map((item) => (
-                    <div className="col-md-4" key={item.value}>
-                      <label
-                        className={`starter-option ${focus === item.value ? 'is-selected' : ''}`}
-                      >
-                        <input
-                          type="radio"
-                          name="focus"
-                          value={item.value}
-                          checked={focus === item.value}
-                          onChange={() => {
-                            setFocus(item.value)
-                            setSubmitted(false)
-                          }}
-                        />
-                        <span className="starter-option__icon" aria-hidden="true">
-                          <item.icon size={22} />
-                        </span>
-                        <strong>{item.label}</strong>
-                        <span>{item.text}</span>
-                      </label>
-                    </div>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="starter__actions">
-                <Button type="submit" variant="dark" icon={ArrowUpRight}>
-                  Save my focus
-                </Button>
-                {submitted && (
-                  <p className="starter__status" role="status">
-                    Demo focus saved: <strong>{selected.label}</strong>. Full accounts arrive in
-                    Phase 2.
-                  </p>
-                )}
-              </div>
-            </form>
-          </Reveal>
-
-          <Reveal className="starter__note" delay={0.2}>
-            <span aria-hidden="true">01 / 10</span>
-            <p>
-              You are exploring the Phase 1 foundation. The full journey unfolds across ten focused
-              phases.
-            </p>
-            <Button to="/about" variant="link-dark">
-              See the roadmap
-            </Button>
-          </Reveal>
+        <div className="auth-field">
+          <label htmlFor="register-email">Email address</label>
+          <input
+            id="register-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={values.email}
+            onChange={(event) => setValues({ ...values, email: event.target.value })}
+            required
+          />
         </div>
-      </section>
-    </>
+
+        <fieldset className="auth-focus">
+          <legend>Where would you like to begin?</legend>
+          <div className="auth-focus__options">
+            {focuses.map((focus) => (
+              <label
+                key={focus.value}
+                className={`auth-focus__option ${values.focus === focus.value ? 'is-selected' : ''}`}
+              >
+                <input
+                  type="radio"
+                  name="focus"
+                  value={focus.value}
+                  checked={values.focus === focus.value}
+                  onChange={() => setValues({ ...values, focus: focus.value })}
+                />
+                <focus.icon size={18} aria-hidden="true" />
+                <span>{focus.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="row g-3">
+          <div className="col-md-6">
+            <PasswordField
+              id="register-password"
+              label="Password"
+              name="password"
+              autoComplete="new-password"
+              placeholder="At least 8 characters"
+              value={values.password}
+              onChange={(event) => setValues({ ...values, password: event.target.value })}
+              minLength="8"
+              maxLength="72"
+              required
+            />
+          </div>
+          <div className="col-md-6">
+            <PasswordField
+              id="register-confirm"
+              label="Confirm password"
+              name="confirmPassword"
+              autoComplete="new-password"
+              placeholder="Repeat password"
+              value={values.confirmPassword}
+              onChange={(event) => setValues({ ...values, confirmPassword: event.target.value })}
+              minLength="8"
+              maxLength="72"
+              required
+            />
+          </div>
+        </div>
+
+        <FormMessage error={error} details={details} />
+
+        <Button
+          type="submit"
+          variant="lime"
+          size="lg"
+          className="w-100 auth-submit"
+          disabled={busy}
+          icon={busy ? LoaderCircle : ArrowUpRight}
+        >
+          {busy ? 'Creating account…' : 'Create account'}
+        </Button>
+
+        <p className="auth-switch">
+          Already have an account? <Link to="/login">Sign in</Link>
+        </p>
+      </form>
+    </AuthLayout>
   )
 }

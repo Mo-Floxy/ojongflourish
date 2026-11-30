@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, LogOut, Menu, X } from 'lucide-react'
 import Button from './Button.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
-const links = [
+const baseLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/workouts', label: 'Workouts' },
   { to: '/nutrition', label: 'Nutrition' },
@@ -27,10 +28,12 @@ function Logo({ onClick }) {
 
 export default function Header() {
   const location = useLocation()
+  const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const isHome = location.pathname === '/'
   const solid = !isHome || scrolled || menuOpen
+  const links = user ? [...baseLinks, { to: '/account', label: 'Account' }] : baseLinks
 
   useEffect(() => {
     setMenuOpen(false)
@@ -77,12 +80,31 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <Link to="/login" className="header-login">
-            Login
-          </Link>
-          <Button to="/get-started" variant="lime" size="sm" icon={ArrowUpRight}>
-            Get Started
-          </Button>
+          {user ? (
+            <>
+              <Link to="/account" className="header-login">
+                {user.name.split(' ')[0]}
+              </Link>
+              <Button
+                variant={solid ? 'outline-dark' : 'outline-light'}
+                size="sm"
+                icon={LogOut}
+                onClick={() => logout()}
+                aria-label="Sign out of PULSE"
+              >
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="header-login">
+                Login
+              </Link>
+              <Button to="/get-started" variant="lime" size="sm" icon={ArrowUpRight}>
+                Get Started
+              </Button>
+            </>
+          )}
         </div>
 
         <button
@@ -122,12 +144,28 @@ export default function Header() {
               ))}
             </div>
             <div className="mobile-nav__actions">
-              <Button to="/login" variant="outline-light" className="w-100">
-                Login
-              </Button>
-              <Button to="/get-started" variant="lime" className="w-100" icon={ArrowUpRight}>
-                Get Started
-              </Button>
+              {user ? (
+                <Button
+                  variant="outline-light"
+                  className="w-100"
+                  icon={LogOut}
+                  onClick={() => {
+                    setMenuOpen(false)
+                    logout()
+                  }}
+                >
+                  Sign out
+                </Button>
+              ) : (
+                <>
+                  <Button to="/login" variant="outline-light" className="w-100">
+                    Login
+                  </Button>
+                  <Button to="/get-started" variant="lime" className="w-100" icon={ArrowUpRight}>
+                    Get Started
+                  </Button>
+                </>
+              )}
             </div>
             <p className="mobile-nav__tagline">Move Better. Live Stronger.</p>
           </motion.nav>
