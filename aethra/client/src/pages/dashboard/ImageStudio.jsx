@@ -28,18 +28,28 @@ export default function ImageStudio() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
-  const loadImages = useCallback(async () => {
+  const loadImages = useCallback(async (nextPage = 1, append = false) => {
+    if (append) setLoadingMore(true);
     try {
-      const data = await api('/images?limit=60');
-      setImages(data.images);
+      const data = await api(`/images?page=${nextPage}&limit=24`);
+      setImages((current) => (append ? [...current, ...data.images] : data.images));
+      setTotal(data.total);
+      setPage(data.page);
+      setHasMore(data.hasMore);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoadingMore(false);
     }
   }, []);
 
   useEffect(() => {
-    Promise.all([api('/images/config'), loadImages()])
+    Promise.all([api('/images/config'), loadImages(1)])
       .then(([data]) => setConfig(data))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -65,6 +75,7 @@ export default function ImageStudio() {
         body: { prompt: prompt.trim(), negativePrompt: negativePrompt.trim() || undefined, style, aspectRatio },
       });
       setImages((current) => [data.image, ...current]);
+      setTotal((current) => current + 1);
       setNotice(data.image.isSaved
         ? 'Image generated and saved to My Creations.'
         : 'Image generated and added to your history.');
@@ -98,6 +109,7 @@ export default function ImageStudio() {
     try {
       await api(`/images/${image.id}`, { method: 'DELETE' });
       setImages((current) => current.filter((item) => item.id !== image.id));
+      setTotal((current) => Math.max(0, current - 1));
       setNotice('Image removed from history.');
     } catch (err) {
       setError(err.message);
@@ -172,38 +184,48 @@ export default function ImageStudio() {
         </form>
 
         <section className="nx-glass nx-studio__gallery">
-          <div className="nx-panel__head"><h2>Generated gallery</h2><span className="nx-badge">{images.length} images</span></div>
+          <div className="nx-panel__head"><h2>Generated gallery</h2><span className="nx-badge">{total.toLocaleString()} images</span></div>
           {images.length === 0 ? (
             <EmptyState icon={ImageIcon} title="Nothing here yet" description="Your generated images will appear in this gallery." />
           ) : (
-            <div className="nx-studio__tiles">
-              {images.map((image, index) => (
-                <motion.article className={`nx-studio__tile ${image.status === 'failed' ? 'is-failed' : ''}`} key={image.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.04, 0.4) }}>
-                  {image.status === 'completed' ? (
-                    <AuthenticatedImage src={image.fileUrl} alt={image.prompt.slice(0, 80)} loading="lazy" />
-                  ) : (
-                    <div className="nx-studio__tile-failed"><Trash2 size={24} /><span>{image.errorMessage || 'Generation failed'}</span></div>
-                  )}
-                  <div className="nx-studio__tile-overlay">
-                    <p>{image.prompt}</p>
-                    <div className="nx-studio__tile-actions">
-                      {image.status === 'completed' && <>
-                        <button onClick={() => download(image)} title="Download" aria-label="Download image"><Download size={15} /></button>
-                        <button
-                          onClick={() => save(image)}
-                          title={image.isSaved ? 'Saved' : 'Save to creations'}
-                          aria-label={image.isSaved ? 'Already saved' : 'Save to creations'}
-                        >
-                          {image.isSaved ? <Check size={15} /> : <BookmarkPlus size={15} />}
-                        </button>
-                      </>}
-                      <button onClick={() => remove(image)} title="Delete" aria-label="Delete image"><Trash2 size={15} /></button>
+            <>
+              <div className="nx-studio__tiles">
+                {images.map((image, index) => (
+                  <motion.article className={`nx-studio__tile ${image.status === 'failed' ? 'is-failed' : ''}`} key={image.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.04, 0.4) }}>
+                    {image.status === 'completed' ? (
+                      <AuthenticatedImage src={image.fileUrl} alt={image.prompt.slice(0, 80)} loading="lazy" />
+                    ) : (
+                      <div className="nx-studio__tile-failed"><Trash2 size={24} /><span>{image.errorMessage || 'Generation failed'}</span></div>
+                    )}
+                    <div className="nx-studio__tile-overlay">
+                      <p>{image.prompt}</p>
+                      <div className="nx-studio__tile-actions">
+                        {image.status === 'completed' && <>
+                          <button onClick={() => download(image)} title="Download" aria-label="Download image"><Download size={15} /></button>
+                          <button
+                            onClick={() => save(image)}
+                            title={image.isSaved ? 'Saved' : 'Save to creations'}
+                            aria-label={image.isSaved ? 'Already saved' : 'Save to creations'}
+                          >
+                            {image.isSaved ? <Check size={15} /> : <BookmarkPlus size={15} />}
+                          </button>
+                        </>}
+                        <button onClick={() => remove(image)} title="Delete" aria-label="Delete image"><Trash2 size={15} /></button>
+                      </div>
                     </div>
-                  </div>
-                  <span className="nx-studio__tile-tag nx-mono">{image.aspectRatio} · {image.style}</span>
-                </motion.article>
-              ))}
-            </div>
+                    <span className="nx-studio__tile-tag nx-mono">{image.aspectRatio} · {image.style}</span>
+                  </motion.article>
+                ))}
+              </div>
+              <div className="nx-studio__more">
+                <span className="nx-muted">Showing {images.length} of {total.toLocaleString()}</span>
+                {hasMore && (
+                  <button className="nx-btn nx-btn--ghost nx-btn--sm" onClick={() => loadImages(page + 1, true)} disabled={loadingMore}>
+                    {loadingMore ? 'Loading…' : 'Load more'}
+                  </button>
+                )}
+              </div>
+            </>
           )}
         </section>
       </div>

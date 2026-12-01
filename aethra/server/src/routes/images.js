@@ -5,6 +5,7 @@ import { authenticate } from '../middleware/auth.js';
 import { isOneOf, maxLength, minLength, required, validate } from '../middleware/validate.js';
 import { generateImage, IMAGE_STYLES, imageConfigured, ASPECT_RATIOS } from '../services/image.js';
 import { asyncHandler, notFound, setupRequired } from '../utils/errors.js';
+import { pagination } from '../utils/sql.js';
 
 const router = Router();
 router.use(authenticate);
@@ -109,18 +110,28 @@ router.post(
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 40, 1), 100);
-    const rows = await query(
-      `SELECT gi.*, EXISTS(
-         SELECT 1 FROM saved_creations sc WHERE sc.image_id = gi.id AND sc.user_id = ?
-       ) AS is_saved
-       FROM generated_images gi
-       WHERE gi.user_id = ?
-       ORDER BY gi.created_at DESC, gi.id DESC
-       LIMIT ${limit}`,
-      [req.user.id, req.user.id],
-    );
-    res.json({ images: rows.map((row) => ({ ...publicImage(row), isSaved: Boolean(row.is_saved) })) });
+    const { limit, page, offset } = pagination(req.query, { limit: 30 });
+    const [rows, count] = await Promise.all([
+      query(
+        `SELECT gi.*, EXISTS(
+           SELECT 1 FROM saved_creations sc WHERE sc.image_id = gi.id AND sc.user_id = ?
+         ) AS is_saved
+         FROM generated_images gi
+         WHERE gi.user_id = ?
+         ORDER BY gi.created_at DESC, gi.id DESC
+         LIMIT ${limit} OFFSET ${offset}`,
+        [req.user.id, req.user.id],
+      ),
+      queryOne('SELECT COUNT(*) AS total FROM generated_images WHERE user_id = ?', [req.user.id]),
+    ]);
+    const total = Number(count?.total || 0);
+    res.json({
+      images: rows.map((row) => ({ ...publicImage(row), isSaved: Boolean(row.is_saved) })),
+      total,
+      page,
+      limit,
+      hasMore: offset + rows.length < total,
+    });
   }),
 );
 

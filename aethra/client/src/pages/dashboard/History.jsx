@@ -27,36 +27,49 @@ const FILTERS = [
 
 export default function History() {
   const [data, setData] = useState(null);
+  const [records, setRecords] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (nextFilter, nextPage = 1, append = false) => {
+    if (append) setLoadingMore(true);
+    else setLoading(true);
     setError('');
     try {
-      setData(await api('/settings/usage'));
+      const params = new URLSearchParams({ page: String(nextPage), limit: '30' });
+      if (nextFilter !== 'all') params.set('action', nextFilter);
+      const result = await api(`/settings/usage?${params}`);
+      setData(result);
+      setRecords((current) => (append ? [...current, ...result.recent] : result.recent));
+      setPage(result.page);
+      setHasMore(result.hasMore);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(filter); }, [filter, load]);
+
+  const changeFilter = (value) => {
+    setFilter(value);
+    setRecords([]);
+    load(value);
+  };
 
   const totals = useMemo(() => {
     if (!data?.totals) return [];
     return data.totals.map((item) => ({ ...item, meta: ACTION_META[item.action] || {} }));
   }, [data]);
 
-  const recent = useMemo(() => {
-    if (!data?.recent) return [];
-    return filter === 'all' ? data.recent : data.recent.filter((item) => item.action === filter);
-  }, [data, filter]);
-
   if (loading) return <LoadingState label="Reading your activity…" />;
-  if (error) return <ErrorState message={error} onRetry={load} />;
+  if (error && !data) return <ErrorState message={error} onRetry={() => load(filter)} />;
 
   return (
     <div className="nx-history">
@@ -65,11 +78,13 @@ export default function History() {
         title="Everything you've created."
         description="A private record of your conversations, generated images and voice sessions."
         actions={
-          <button className="nx-btn nx-btn--ghost nx-btn--sm" onClick={load}>
+          <button className="nx-btn nx-btn--ghost nx-btn--sm" onClick={() => load(filter)}>
             <RefreshCw size={15} /> Refresh
           </button>
         }
       />
+
+      {error && data && <div className="nx-alert">{error}</div>}
 
       <section className="nx-history__summary">
         {totals.length === 0 ? (
@@ -99,9 +114,9 @@ export default function History() {
         <div className="nx-panel__head">
           <div>
             <h2>Activity log</h2>
-            <p className="nx-muted">Latest 30 records from your workspace</p>
+            <p className="nx-muted">Showing {records.length} of {Number(data?.total || 0).toLocaleString()} records</p>
           </div>
-          <span className="nx-badge">{recent.length} shown</span>
+          <span className="nx-badge">{filter === 'all' ? 'All activity' : FILTERS.find((item) => item.value === filter)?.label}</span>
         </div>
 
         <div className="nx-history__filters" role="group" aria-label="Filter activity">
@@ -110,14 +125,15 @@ export default function History() {
               type="button"
               key={option.value}
               className={filter === option.value ? 'is-active' : ''}
-              onClick={() => setFilter(option.value)}
+              aria-pressed={filter === option.value}
+              onClick={() => changeFilter(option.value)}
             >
               {option.label}
             </button>
           ))}
         </div>
 
-        {recent.length === 0 ? (
+        {records.length === 0 ? (
           <EmptyState
             icon={Sparkles}
             title="Nothing in this view yet"
@@ -137,7 +153,7 @@ export default function History() {
                 </tr>
               </thead>
               <tbody>
-                {recent.map((item, index) => {
+                {records.map((item, index) => {
                   const meta = ACTION_META[item.action] || {};
                   const Icon = meta.icon || Activity;
                   return (
@@ -156,6 +172,13 @@ export default function History() {
                 })}
               </tbody>
             </table>
+            {hasMore && (
+              <div className="nx-history__more">
+                <button className="nx-btn nx-btn--ghost nx-btn--sm" onClick={() => load(filter, page + 1, true)} disabled={loadingMore}>
+                  {loadingMore ? 'Loading…' : 'Load more'}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>

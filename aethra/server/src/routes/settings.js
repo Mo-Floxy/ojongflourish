@@ -12,6 +12,7 @@ import {
   validate,
 } from '../middleware/validate.js';
 import { asyncHandler, unauthorized } from '../utils/errors.js';
+import { pagination } from '../utils/sql.js';
 
 const router = Router();
 router.use(authenticate);
@@ -135,24 +136,44 @@ router.post(
 router.get(
   '/usage',
   asyncHandler(async (req, res) => {
-    const totals = await query(
-      `SELECT action, COUNT(*) AS sessions, COALESCE(SUM(amount), 0) AS units
-       FROM usage_records WHERE user_id = ? GROUP BY action`,
-      [req.user.id],
-    );
-    const recent = await query(
-      `SELECT action, amount, provider, model, created_at AS createdAt
-       FROM usage_records WHERE user_id = ? ORDER BY created_at DESC LIMIT 30`,
-      [req.user.id],
-    );
-    const counts = await queryOne(
-      `SELECT
-        (SELECT COUNT(*) FROM conversations WHERE user_id = ?) AS conversations,
-        (SELECT COUNT(*) FROM generated_images WHERE user_id = ?) AS images,
-        (SELECT COUNT(*) FROM saved_creations WHERE user_id = ?) AS creations`,
-      [req.user.id, req.user.id, req.user.id],
-    );
-    res.json({ totals, recent, counts });
+    const action = String(req.query.action || '').trim();
+    const actionFilter = ['chat_message', 'image_generation', 'voice_session'].includes(action) ? action : '';
+    const { limit, page, offset } = pagination(req.query, { limit: 30 });
+    const where = `user_id = ? ${actionFilter ? 'AND action = ?' : ''}`;
+    const params = actionFilter ? [req.user.id, action] : [req.user.id];
+
+    const [totals, recent, count, counts] = await Promise.all([
+      query(
+        `SELECT action, COUNT(*) AS sessions, COALESCE(SUM(amount), 0) AS units
+         FROM usage_records WHERE user_id = ? GROUP BY action`,
+        [req.user.id],
+      ),
+      query(
+        `SELECT action, amount, provider, model, created_at AS createdAt
+         FROM usage_records WHERE ${where}
+         ORDER BY created_at DESC, id DESC LIMIT ${limit} OFFSET ${offset}`,
+        params,
+      ),
+      queryOne(`SELECT COUNT(*) AS total FROM usage_records WHERE ${where}`, params),
+      queryOne(
+        `SELECT
+          (SELECT COUNT(*) FROM conversations WHERE user_id = ?) AS conversations,
+          (SELECT COUNT(*) FROM generated_images WHERE user_id = ?) AS images,
+          (SELECT COUNT(*) FROM saved_creations WHERE user_id = ?) AS creations`,
+        [req.user.id, req.user.id, req.user.id],
+      ),
+    ]);
+    const total = Number(count?.total || 0);
+    res.json({
+      totals,
+      recent,
+      counts,
+      action: actionFilter,
+      total,
+      page,
+      limit,
+      hasMore: offset + recent.length < total,
+    });
   }),
 );
 

@@ -1661,6 +1661,26 @@
 
 /* ---------- Creations ---------- */
 
+.nx-creations__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nx-creations__footer,
+.nx-studio__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
 .nx-search {
   display: flex;
   align-items: center;
@@ -1963,6 +1983,13 @@
 
 .nx-history__row-label svg {
   color: var(--blue-bright);
+}
+
+.nx-history__more {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .nx-history__counts {
@@ -2348,7 +2375,8 @@
   }
 
   .nx-page-header__actions,
-  .nx-search {
+  .nx-search,
+  .nx-creations__toolbar {
     width: 100%;
   }
 
@@ -2449,6 +2477,10 @@
 
   .nx-voice__orb {
     height: 220px;
+  }
+
+  .nx-creations__toolbar .nx-search {
+    min-width: 0;
   }
 
   .nx-creations__grid {
