@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Bell,
   Check,
   KeyRound,
   Loader2,
@@ -240,7 +239,10 @@ export default function Settings() {
               </div>
 
               <div className="nx-settings__toggles">
-                <Toggle icon={Bell} label="Email notifications" description="Receive product and security updates." checked={prefs.emailNotifications} onChange={(value) => setPrefs({ ...prefs, emailNotifications: value })} />
+                <div className="nx-settings__info-row">
+                  <span className="nx-toggle-row__icon"><ShieldCheck size={17} /></span>
+                  <span className="nx-toggle-row__copy"><strong>Security emails are always on</strong><small>Password reset links are sent when requested. AETHRA does not send marketing email.</small></span>
+                </div>
                 <Toggle icon={Save} label="Auto-save generated images" description="Add every generated image to My Creations." checked={prefs.autoSaveImages} onChange={(value) => setPrefs({ ...prefs, autoSaveImages: value })} />
                 <Toggle icon={SlidersHorizontal} label="Reduced motion" description="Minimise interface animation where possible." checked={prefs.reducedMotion} onChange={(value) => setPrefs({ ...prefs, reducedMotion: value })} />
               </div>

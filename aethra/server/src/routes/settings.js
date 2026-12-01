@@ -37,7 +37,6 @@ const mapPreferences = (row) => ({
   voiceRate: Number(row.voice_rate),
   voicePitch: Number(row.voice_pitch),
   autoSaveImages: Boolean(row.auto_save_images),
-  emailNotifications: Boolean(row.email_notifications),
   reducedMotion: Boolean(row.reduced_motion),
 });
 
@@ -77,7 +76,6 @@ router.patch(
     voiceRate: [isNumberInRange('Voice rate', 0.5, 2)],
     voicePitch: [isNumberInRange('Voice pitch', 0.5, 2)],
     autoSaveImages: [isBoolean('Auto-save images')],
-    emailNotifications: [isBoolean('Email notifications')],
     reducedMotion: [isBoolean('Reduced motion')],
   }),
   asyncHandler(async (req, res) => {
@@ -91,7 +89,6 @@ router.patch(
         voice_rate = COALESCE(?, voice_rate),
         voice_pitch = COALESCE(?, voice_pitch),
         auto_save_images = COALESCE(?, auto_save_images),
-        email_notifications = COALESCE(?, email_notifications),
         reduced_motion = COALESCE(?, reduced_motion)
        WHERE user_id = ?`,
       [
@@ -102,7 +99,6 @@ router.patch(
         body.voiceRate ?? null,
         body.voicePitch ?? null,
         typeof body.autoSaveImages === 'boolean' ? Number(body.autoSaveImages) : null,
-        typeof body.emailNotifications === 'boolean' ? Number(body.emailNotifications) : null,
         typeof body.reducedMotion === 'boolean' ? Number(body.reducedMotion) : null,
         req.user.id,
       ],
