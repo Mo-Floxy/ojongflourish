@@ -37,6 +37,7 @@ export default function Header() {
     ? [
         ...baseLinks,
         { to: '/dashboard', label: 'Dashboard' },
+        { to: '/track', label: 'Track' },
         { to: '/account', label: 'Account' },
       ]
     : baseLinks

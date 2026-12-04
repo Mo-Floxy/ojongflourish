@@ -14,6 +14,7 @@ import Login from './pages/Login.jsx'
 import GetStarted from './pages/GetStarted.jsx'
 import Account from './pages/Account.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Tracker from './pages/Tracker.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollManager() {
@@ -65,6 +66,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/track"
+              element={
+                <ProtectedRoute>
+                  <Tracker />
                 </ProtectedRoute>
               }
             />

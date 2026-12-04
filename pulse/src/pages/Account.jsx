@@ -134,12 +134,12 @@ export default function Account() {
 
             <Reveal className="account-card account-next" delay={0.1}>
               <Sparkles size={22} aria-hidden="true" />
-              <h3>Your dashboard is ready</h3>
-              <p>Activity summaries, goals and charts are live as a clear sample preview.</p>
-              <Button to="/dashboard" variant="lime" size="sm" icon={ArrowUpRight} className="mt-3">
-                Open dashboard
+              <h3>Track your real progress</h3>
+              <p>Log workouts, meals, water, habits, sleep and weight from one place.</p>
+              <Button to="/track" variant="lime" size="sm" icon={ArrowUpRight} className="mt-3">
+                Open tracker
               </Button>
-              <span className="account-next__phase">Phase 03</span>
+              <span className="account-next__phase">Phase 05</span>
             </Reveal>
           </div>
 

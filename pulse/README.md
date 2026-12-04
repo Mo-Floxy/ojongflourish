@@ -1,7 +1,8 @@
-# PULSE — Phases 1, 2, 3 & 4
+# PULSE — Phases 1–5
 
 Premium wellness and fitness platform with a complete Phase 1 homepage, a Phase 2 full-stack
-authentication layer, a Phase 3 personal dashboard, and a Phase 4 real tracking API.
+authentication layer, a Phase 3 personal dashboard, a Phase 4 real tracking API, and a Phase 5
+tracking studio for logging real progress.
 
 **Tagline:** Move Better. Live Stronger.
 
@@ -39,6 +40,16 @@ authentication layer, a Phase 3 personal dashboard, and a Phase 4 real tracking 
 - Quick activity logging saves to MySQL through an authenticated request
 - Clear empty and unavailable states when MySQL is not configured
 - All existing endpoints remain backwards compatible; no new environment variables required
+
+## Phase 5 included
+
+- Protected `/track` tracking studio with tabs for workouts, meals, water, habits, sleep, weight and targets
+- Real forms wired to the Phase 4 APIs, with validation feedback and success states
+- Recent-entry lists with delete actions for saved records
+- Daily habit check-ins with a simple streak-friendly flow
+- Goal/target editor that updates dashboard progress calculations
+- Dashboard quick actions now open the relevant tracker tab directly
+- Updated palette: Deep Forest `#0F1F16`, Teal Green `#3B8F7B`, Lime `#A7F432`, Soft White `#EAF3E7`
 
 ## Setup
 
@@ -97,11 +108,11 @@ For a hosted MySQL/TiDB database, set `DB_SSL=true`. For a different API domain,
 
 | Token | Value |
 | --- | --- |
-| Deep Forest | `#101D19` |
-| Emerald Green | `#36C98F` |
-| Lime | `#B5F36B` |
-| Soft White | `#F4F7F2` |
-| Sage Grey | `#66766C` |
+| Deep Forest | `#0F1F16` |
+| Teal Green | `#3B8F7B` |
+| Lime | `#A7F432` |
+| Soft White | `#EAF3E7` |
+| Sage Grey | `#5F7469` |
 
 ## Project structure
 

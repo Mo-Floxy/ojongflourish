@@ -505,6 +505,20 @@ router.get(
   }),
 )
 
+router.get(
+  '/habits/checkins',
+  asyncHandler(async (req, res) => {
+    const rows = await query(
+      `SELECT habit_id, DATE_FORMAT(checkin_date, '%Y-%m-%d') AS date
+       FROM habit_checkins
+       WHERE user_id = ? AND checkin_date >= ?
+       ORDER BY checkin_date DESC`,
+      [req.user.id, sqlDate(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000))],
+    )
+    res.json({ checkins: rows })
+  }),
+)
+
 router.post(
   '/habits',
   asyncHandler(async (req, res) => {

@@ -207,10 +207,10 @@ export const habits = [
 ]
 
 export const quickActions = [
-  { to: '/features/workout-studio', label: 'Workout Studio', caption: 'Plan your next session', icon: Dumbbell },
-  { to: '/features/nutrition-tracker', label: 'Nutrition', caption: 'Log a meal', icon: Utensils },
-  { to: '/features/hydration-tracker', label: 'Hydration', caption: 'Track a glass', icon: Droplets },
-  { to: '/features/habit-builder', label: 'Habits', caption: 'Keep the streak', icon: Repeat2 },
-  { to: '/features/sleep-tracking', label: 'Sleep', caption: 'Review your rest', icon: MoonStar },
-  { to: '/features/ai-wellness-coach', label: 'AI Coach', caption: 'Get a suggestion', icon: BrainCircuit },
+  { to: '/track?tab=workout', label: 'Log workout', caption: 'Save a session', icon: Dumbbell },
+  { to: '/track?tab=meal', label: 'Log a meal', caption: 'Track nutrition', icon: Utensils },
+  { to: '/track?tab=hydration', label: 'Log water', caption: 'Add hydration', icon: Droplets },
+  { to: '/track?tab=habit', label: 'Check habits', caption: 'Keep the streak', icon: Repeat2 },
+  { to: '/track?tab=sleep', label: 'Log sleep', caption: 'Record your rest', icon: MoonStar },
+  { to: '/track?tab=goals', label: 'Set targets', caption: 'Tune your goals', icon: BrainCircuit },
 ]

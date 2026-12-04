@@ -14,7 +14,7 @@
   width: 760px;
   height: 760px;
   border-radius: 50%;
-  background: rgba(54, 201, 143, 0.13);
+  background: rgba(59, 143, 123, 0.13);
   filter: blur(110px);
   pointer-events: none;
 }
@@ -102,9 +102,9 @@
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
-  border: 1px solid rgba(54, 201, 143, 0.24);
+  border: 1px solid rgba(59, 143, 123, 0.24);
   border-radius: 18px;
-  background: rgba(54, 201, 143, 0.08);
+  background: rgba(59, 143, 123, 0.08);
 }
 
 .dashboard-notice__icon {
@@ -140,8 +140,8 @@
 }
 
 .dashboard-notice--live {
-  border-color: rgba(54, 201, 143, 0.46);
-  background: rgba(54, 201, 143, 0.14);
+  border-color: rgba(59, 143, 123, 0.46);
+  background: rgba(59, 143, 123, 0.14);
 }
 
 .dashboard-notice--live .dashboard-notice__icon,
@@ -177,7 +177,7 @@
 
 .dash-metric {
   --tone: var(--emerald);
-  --tone-soft: rgba(54, 201, 143, 0.1);
+  --tone-soft: rgba(59, 143, 123, 0.1);
   display: flex;
   flex-direction: column;
   min-height: 192px;
@@ -188,8 +188,8 @@
   box-shadow: var(--shadow-sm);
 }
 
-.dash-metric--emerald { --tone: var(--emerald); --tone-soft: rgba(54, 201, 143, 0.12); }
-.dash-metric--lime { --tone: #8cc442; --tone-soft: rgba(181, 243, 107, 0.18); }
+.dash-metric--emerald { --tone: var(--emerald); --tone-soft: rgba(59, 143, 123, 0.12); }
+.dash-metric--lime { --tone: #8cc442; --tone-soft: rgba(167, 244, 50, 0.18); }
 .dash-metric--amber { --tone: #d9984b; --tone-soft: rgba(217, 152, 75, 0.14); }
 .dash-metric--blue { --tone: #4ba8d9; --tone-soft: rgba(75, 168, 217, 0.13); }
 .dash-metric--violet { --tone: #8777d9; --tone-soft: rgba(135, 119, 217, 0.13); }
@@ -281,7 +281,7 @@
   gap: 6px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(54, 201, 143, 0.11);
+  background: rgba(59, 143, 123, 0.11);
   color: #147a55;
   font-size: 0.74rem;
   font-weight: 800;
@@ -324,7 +324,7 @@
   position: absolute;
   right: 0;
   left: 0;
-  border-top: 1px dashed rgba(54, 201, 143, 0.55);
+  border-top: 1px dashed rgba(59, 143, 123, 0.55);
   pointer-events: none;
 }
 
@@ -334,7 +334,7 @@
   right: 0;
   padding: 2px 7px;
   border-radius: 6px;
-  background: rgba(54, 201, 143, 0.12);
+  background: rgba(59, 143, 123, 0.12);
   color: #147a55;
   font-size: 0.62rem;
   font-weight: 800;
@@ -363,7 +363,7 @@
   display: block;
   width: 100%;
   border-radius: 12px 12px 5px 5px;
-  background: rgba(54, 201, 143, 0.34);
+  background: rgba(59, 143, 123, 0.34);
   transition: height 0.4s var(--ease);
 }
 
@@ -505,11 +505,11 @@
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: rgba(54, 201, 143, 0.11);
+  background: rgba(59, 143, 123, 0.11);
   color: var(--emerald);
 }
 
-.dash-feed__icon--lime { background: rgba(181, 243, 107, 0.2); color: #6f9f2c; }
+.dash-feed__icon--lime { background: rgba(167, 244, 50, 0.2); color: #6f9f2c; }
 .dash-feed__icon--blue { background: rgba(75, 168, 217, 0.13); color: #2f83b5; }
 .dash-feed__icon--violet { background: rgba(135, 119, 217, 0.13); color: #6a58c4; }
 
@@ -678,7 +678,7 @@
 
 .dash-quick__head p {
   margin-top: 8px;
-  color: rgba(244, 247, 242, 0.64);
+  color: rgba(234, 243, 231, 0.64);
   font-size: 0.84rem;
 }
 
@@ -711,7 +711,7 @@
 
 .dash-quick__item:hover {
   transform: translateY(-2px);
-  border-color: rgba(181, 243, 107, 0.4);
+  border-color: rgba(167, 244, 50, 0.4);
   background: rgba(255, 255, 255, 0.09);
   color: var(--white);
 }
@@ -723,7 +723,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(181, 243, 107, 0.12);
+  background: rgba(167, 244, 50, 0.12);
   color: var(--lime);
 }
 
@@ -737,7 +737,7 @@
 }
 
 .dash-quick__item small {
-  color: rgba(244, 247, 242, 0.6);
+  color: rgba(234, 243, 231, 0.6);
   font-size: 0.7rem;
 }
 
@@ -755,7 +755,7 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(16, 29, 25, 0.72);
+  background: rgba(15, 31, 22, 0.72);
   backdrop-filter: blur(6px);
 }
 
@@ -828,7 +828,7 @@
 .dash-modal__field select:focus,
 .dash-modal__field input:focus {
   border-color: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(54, 201, 143, 0.12);
+  box-shadow: 0 0 0 3px rgba(59, 143, 123, 0.12);
 }
 
 .dash-modal__field--effort {
@@ -857,7 +857,7 @@
 
 .dash-modal__options label.is-selected {
   border-color: var(--emerald);
-  background: rgba(54, 201, 143, 0.12);
+  background: rgba(59, 143, 123, 0.12);
   color: #147a55;
 }
 

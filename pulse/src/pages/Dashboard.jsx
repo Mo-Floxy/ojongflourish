@@ -111,8 +111,8 @@ export default function Dashboard() {
         }
       : {
           title: 'SAMPLE DATA · ILLUSTRATIVE ONLY',
-          text: 'Metrics below are a preview. Real tracking connects when MySQL is configured.',
-          badge: 'Phase 04 preview',
+          text: 'Metrics below are a preview. Connect MySQL and log an activity to make them yours.',
+          badge: 'Phase 05 preview',
         }
 
   return (
@@ -121,7 +121,7 @@ export default function Dashboard() {
       <div className="container">
         <Reveal className="dashboard-intro">
           <div>
-            <span className="eyebrow eyebrow--lime">Your dashboard · Phase 04</span>
+            <span className="eyebrow eyebrow--lime">Your dashboard · Phase 05</span>
             <h1>{greeting}, {firstName}.</h1>
             <p>One calm place to see your movement, fuel, hydration and recovery at a glance.</p>
           </div>
@@ -196,11 +196,11 @@ export default function Dashboard() {
               <p>
                 {canSave
                   ? 'Log meals, water, habits and sleep to make every card your own.'
-                  : 'Each area opens its Phase 1 preview while the full tools are being connected.'}
+                  : 'The logging tools are ready. Connect MySQL to save your entries permanently.'}
               </p>
             </div>
-            <Link to="/account" className="dash-quick__account">
-              Account settings <ArrowUpRight size={16} aria-hidden="true" />
+            <Link to="/track" className="dash-quick__account">
+              Open tracker <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="dash-quick__grid">
