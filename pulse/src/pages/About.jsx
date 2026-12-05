@@ -58,8 +58,8 @@ export default function About() {
                 <img
                   src="/images/uploads/heart.png"
                   alt="Neon heart glowing in the dark wellness studio"
-                  width="365"
-                  height="270"
+                  width="550"
+                  height="485"
                   loading="lazy"
                 />
               </Reveal>
