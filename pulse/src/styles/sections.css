@@ -4,7 +4,10 @@
   min-height: 100vh;
   padding: clamp(145px, 16vh, 190px) 0 clamp(90px, 11vh, 130px);
   overflow: hidden;
-  background: var(--forest);
+  background:
+    radial-gradient(1100px 640px at 88% -8%, rgba(167, 244, 50, 0.16), transparent 62%),
+    radial-gradient(920px 720px at -10% 112%, rgba(59, 143, 123, 0.55), transparent 68%),
+    linear-gradient(165deg, #0a1a12 0%, #123a2d 48%, #091a13 100%);
   color: var(--white);
 }
 
