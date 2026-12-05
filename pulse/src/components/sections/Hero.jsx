@@ -100,10 +100,6 @@ export default function Hero() {
                   height="340"
                 />
                 <div className="hero__image-shade" aria-hidden="true" />
-                <div className="hero__image-caption">
-                  <span>STRONGER, EVERY DAY</span>
-                  <span className="hero__image-line" aria-hidden="true" />
-                </div>
               </div>
 
               <motion.div
