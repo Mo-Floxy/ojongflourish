@@ -35,7 +35,7 @@ export default function AuthLayout({
 
           <div className="col-lg-6 auth-shell__aside">
             <div className="auth-shell__image" aria-hidden="true">
-              <img src="/images/uploads/hero.png" alt="" />
+              <img src="/images/uploads/lifestyle.png" alt="" />
             </div>
             <div className="auth-shell__aside-content">
               <span className="eyebrow eyebrow--lime">Your private space</span>

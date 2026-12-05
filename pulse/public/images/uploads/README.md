@@ -7,7 +7,7 @@ These are the site's own images. Every photo on the site comes from this folder.
 | `hero.png` | Woman running | Homepage hero background, 404, auth illustration |
 | `lifestyle.png` | Woman with headphones | Page hero backdrop, auth backdrop |
 | `science.png` | Neon nervous system | “How it works” and roadmap backdrops |
-| `training.png` | Dumbbell and shaker | Homepage hero card, Workout Studio page, feature CTA |
+| `training.png` | Man with dumbbell | Homepage hero card, Workout Studio page, feature CTA |
 | `pushup.png` | Man doing a push-up | About story, dashboard quick actions |
 | `heart.png` | Neon heart | Final CTA panel, account card |
 | `sleep.png` | Woman sleeping | Wellness page |
