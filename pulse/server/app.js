@@ -1,4 +1,5 @@
 import path from 'node:path'
+import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
 import express from 'express'
@@ -13,13 +14,31 @@ import { healthCheck } from './db.js'
 import { ApiError, asyncHandler } from './utils/http.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
+const distDir = path.join(here, '..', 'dist')
+const indexFile = path.join(distDir, 'index.html')
 dotenv.config({ path: path.join(here, '..', '.env') })
 dotenv.config()
 
 const app = express()
 app.set('trust proxy', 1)
 
-app.use(helmet())
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  }),
+)
 app.use(
   cors({
     origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : 'http://localhost:5173',
@@ -37,6 +56,10 @@ const apiLimiter = rateLimit({
 })
 app.use('/api', apiLimiter)
 
+app.get('/healthz', (_req, res) => {
+  res.json({ status: 'ok' })
+})
+
 app.get(
   '/api/health',
   asyncHandler(async (_req, res) => {
@@ -52,6 +75,14 @@ app.use('/api/tracking', trackingRoutes)
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API route not found.' })
 })
+
+if (fs.existsSync(indexFile)) {
+  app.use(express.static(distDir, { index: false, maxAge: '1h' }))
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next()
+    return res.sendFile(indexFile, (err) => (err ? next(err) : undefined))
+  })
+}
 
 app.use((err, _req, res, next) => {
   if (res.headersSent) return next(err)
