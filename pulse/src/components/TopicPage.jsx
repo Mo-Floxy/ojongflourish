@@ -11,6 +11,7 @@ export default function TopicPage({
   image,
   imageAlt,
   imageLabel,
+  imageClassName = '',
   points,
   related = [],
   ctaTitle = 'Ready to find your rhythm?',
@@ -45,7 +46,7 @@ export default function TopicPage({
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
-              <Reveal className="topic__image">
+              <Reveal className={`topic__image ${imageClassName}`.trim()}>
                 <img src={image} alt={imageAlt} width="1400" height="933" loading="lazy" />
                 {imageLabel && <span className="topic__image-label">{imageLabel}</span>}
               </Reveal>

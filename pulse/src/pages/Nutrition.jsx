@@ -10,6 +10,7 @@ export default function Nutrition() {
       image="/images/uploads/meal.png"
       imageAlt="Fresh, colorful healthy meal on a dark table"
       imageLabel="LIVE · NUTRITION TRACKER"
+      imageClassName="topic__image--meal"
       points={[
         {
           icon: NotebookPen,

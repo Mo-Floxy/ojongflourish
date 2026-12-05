@@ -11,8 +11,8 @@ These are the site's own images. Every photo on the site comes from this folder.
 | `pushup.png` | Man doing a push-up | About story, dashboard quick actions |
 | `heart.png` | Neon heart | Final CTA panel, account card |
 | `sleep.png` | Woman sleeping | Wellness page |
-| `meal.png` | Healthy meal | Nutrition page, starter note |
-| `app.png` | Phone app | Overview section, dashboard sidebar, route loader |
+| `meal.png` | Healthy meal | Overview section, Nutrition page, starter note |
+| `app.png` | Phone app | Dashboard sidebar, route loader |
 
 Images are PNG, around 520–575 px wide, with dark forest-toned backgrounds that blend into the
 PULSE palette. They are always shown through dark gradient overlays with `object-fit: cover`.
