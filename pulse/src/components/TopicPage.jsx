@@ -47,7 +47,7 @@ export default function TopicPage({
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
               <Reveal className={`topic__image ${imageClassName}`.trim()}>
-                <img src={image} alt={imageAlt} width="1400" height="933" loading="lazy" />
+                <img src={image} alt={imageAlt} width="1400" height="1120" loading="lazy" />
                 {imageLabel && <span className="topic__image-label">{imageLabel}</span>}
               </Reveal>
             </div>

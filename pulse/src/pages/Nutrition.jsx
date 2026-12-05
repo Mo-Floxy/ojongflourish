@@ -8,7 +8,7 @@ export default function Nutrition() {
       title={<>Fuel your day with clarity.</>}
       description="Logging food and water should be useful, not exhausting. PULSE turns everyday entries into simple totals you can act on."
       image="/images/uploads/meal.png"
-      imageAlt="Fresh, colorful healthy meal on a dark table"
+      imageAlt="Colorful healthy bowl and smoothie on a dark table"
       imageLabel="LIVE · NUTRITION TRACKER"
       imageClassName="topic__image--meal"
       points={[

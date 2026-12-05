@@ -2,6 +2,7 @@
 .page-hero {
   position: relative;
   overflow: hidden;
+  min-height: 100vh;
   padding: clamp(155px, 17vh, 205px) 0 clamp(78px, 9vw, 110px);
   background-color: var(--forest);
   background:

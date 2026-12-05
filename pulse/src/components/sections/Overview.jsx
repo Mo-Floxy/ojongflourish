@@ -31,9 +31,9 @@ export default function Overview() {
               <div className="overview__image-frame">
                 <img
                   src="/images/uploads/meal.png"
-                  alt="A colorful, balanced meal on a dark table"
-                  width="550"
-                  height="255"
+                  alt="A colorful healthy bowl and smoothie on a dark table"
+                  width="540"
+                  height="430"
                   loading="lazy"
                 />
               </div>
