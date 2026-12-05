@@ -108,11 +108,14 @@ For a hosted MySQL/TiDB database, set `DB_SSL=true`. For a different API domain,
 
 | Token | Value |
 | --- | --- |
-| Deep Forest | `#0F1F16` |
-| Teal Green | `#3B8F7B` |
-| Lime | `#A7F432` |
-| Soft White | `#EAF3E7` |
-| Sage Grey | `#5F7469` |
+| Base | `#07110F` |
+| Base 2 | `#0B1C18` |
+| Section | `#102720` |
+| Card | `#142F27` |
+| Accent | `#A3FF12` |
+| Accent 2 | `#65D83C` |
+| Text | `#F5F8F4` |
+| Muted | `#A8B7AE` |
 
 ## Project structure
 

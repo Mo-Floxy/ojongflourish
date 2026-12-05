@@ -20,8 +20,14 @@ export function validateDate(value, field = 'Date') {
   if (typeof value !== 'string' || !datePattern.test(value)) {
     return `${field} must use YYYY-MM-DD.`
   }
-  const date = new Date(`${value}T00:00:00`)
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+  const [year, month, day] = value.split('-').map(Number)
+  const date = new Date(year, month - 1, day)
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
     return `${field} is not a real date.`
   }
   return null
