@@ -149,17 +149,23 @@ export default function Dashboard() {
         text: 'These numbers come from the activities you have logged in PULSE.',
         badge: 'Live data',
       }
-    : canSave
+    : apiStatus === 'loading'
       ? {
-          title: 'NO ACTIVITY YET · SAMPLE PREVIEW',
-          text: 'Log your first activity to replace these samples with your own progress.',
-          badge: 'Ready to track',
+          title: 'SYNCING YOUR DATA',
+          text: 'Fetching your saved activity from PULSE.',
+          badge: 'Syncing',
         }
-      : {
-          title: 'SAMPLE DATA · ILLUSTRATIVE ONLY',
-          text: 'Metrics below are a preview. Connect MySQL and log an activity to make them yours.',
-          badge: 'Sample preview',
-        }
+      : canSave
+        ? {
+            title: 'NO ACTIVITY YET · SAMPLE PREVIEW',
+            text: 'Log your first activity to replace these samples with your own progress.',
+            badge: 'Ready to track',
+          }
+        : {
+            title: 'SAMPLE DATA · ILLUSTRATIVE ONLY',
+            text: 'Saved data is unavailable right now. Start the API and database to make these metrics yours.',
+            badge: 'Sample preview',
+          }
 
   return (
     <section className="dashboard-page">

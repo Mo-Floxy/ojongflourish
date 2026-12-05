@@ -47,7 +47,11 @@ export default function Testimonials() {
             <div className="col-md-6 col-lg-4" key={item.name}>
               <Reveal className="testimonial-card h-100" delay={index * 0.1}>
                 <Quote className="testimonial-card__quote-icon" size={32} aria-hidden="true" />
-                <div className="testimonial-card__stars" aria-label="Illustrative five-star rating">
+                <div
+                  className="testimonial-card__stars"
+                  role="img"
+                  aria-label="Illustrative five-star rating"
+                >
                   {Array.from({ length: 5 }).map((_, starIndex) => (
                     <Star key={starIndex} size={14} fill="currentColor" aria-hidden="true" />
                   ))}

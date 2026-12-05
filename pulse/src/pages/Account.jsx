@@ -96,7 +96,7 @@ export default function Account() {
           <div>
             <span className="eyebrow eyebrow--lime">Your PULSE account</span>
             <h1>Welcome back, {user?.name?.split(' ')[0] || 'friend'}.</h1>
-            <p>This is your private space. More personalized tools unlock here in the next phases.</p>
+            <p>This is your private space. Update your details, focus and password here.</p>
           </div>
           <Button variant="outline-light" icon={LogOut} onClick={handleLogout}>
             Sign out

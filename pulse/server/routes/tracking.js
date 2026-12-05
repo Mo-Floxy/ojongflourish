@@ -250,7 +250,7 @@ router.get(
         key: 'streak',
         label: 'Current streak',
         value: streak,
-        unit: 'days',
+        unit: streak === 1 ? 'day' : 'days',
         note: streak > 0 ? 'Keep it going' : 'Start a new streak',
         tone: 'lime',
       },

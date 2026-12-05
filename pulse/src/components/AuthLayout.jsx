@@ -4,7 +4,7 @@ import Reveal from './Reveal.jsx'
 
 const benefits = [
   { icon: LockKeyhole, text: 'Secure sign in with protected account routes.' },
-  { icon: Database, text: 'Your profile stored in MySQL, ready for future phases.' },
+  { icon: Database, text: 'Your profile and tracking data stored in MySQL.' },
   { icon: ShieldCheck, text: 'Passwords are hashed and never stored in plain text.' },
 ]
 
@@ -41,8 +41,7 @@ export default function AuthLayout({
               <span className="eyebrow eyebrow--lime">Your private space</span>
               <h2>Built for your rhythm.</h2>
               <p>
-                One account will connect your future workouts, nutrition, hydration, sleep and
-                progress.
+                One account connects your workouts, nutrition, hydration, sleep and progress.
               </p>
               <ul>
                 {benefits.map((benefit) => (

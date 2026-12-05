@@ -1,7 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Flame, HeartPulse, Play, TrendingUp } from 'lucide-react'
 import Button from '../Button.jsx'
-import NerveNetwork from './NerveNetwork.jsx'
+
+const NerveNetwork = lazy(() => import('./NerveNetwork.jsx'))
 
 const containerVariants = {
   hidden: {},
@@ -27,7 +29,9 @@ export default function Hero() {
       <div className="hero__ambient hero__ambient--one" aria-hidden="true" />
       <div className="hero__ambient hero__ambient--two" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
-      <NerveNetwork className="hero__nerve-bg" />
+      <Suspense fallback={null}>
+        <NerveNetwork className="hero__nerve-bg" />
+      </Suspense>
 
       <div className="container hero__container">
         <div className="row align-items-center g-5">

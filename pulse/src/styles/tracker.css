@@ -35,7 +35,8 @@
 }
 
 .tracker-back {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 7px;
   margin-bottom: 18px;

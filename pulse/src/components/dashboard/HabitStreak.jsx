@@ -19,7 +19,7 @@ export default function HabitStreak({ days, streak = 12, live = false }) {
           <p>{live ? 'Check-ins saved to your account.' : 'Sample check-ins this week.'}</p>
         </div>
         <span className="dash-streak-badge">
-          <Flame size={15} aria-hidden="true" /> {streak} days
+          <Flame size={15} aria-hidden="true" /> {streak} {streak === 1 ? 'day' : 'days'}
         </span>
       </div>
 

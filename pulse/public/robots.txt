@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Private account and tracking routes are protected and not useful to crawlers.
+Disallow: /account
+Disallow: /dashboard
+Disallow: /track
