@@ -9,7 +9,8 @@
     radial-gradient(1100px 640px at 88% -8%, rgba(163, 255, 18, 0.16), transparent 62%),
     radial-gradient(920px 720px at -10% 112%, rgba(101, 216, 60, 0.22), transparent 68%),
     linear-gradient(165deg, rgba(7, 17, 15, 0.94) 0%, rgba(16, 39, 32, 0.7) 48%, rgba(7, 17, 15, 0.97) 100%),
-    url('/images/uploads/hero.png') center 28% / cover no-repeat;
+    url('/images/uploads/hero.png') center 28% / cover no-repeat,
+    linear-gradient(to right, rgba(7, 17, 15, 0.35) 55%, rgba(7, 17, 15, 0.95) 100%);
   color: var(--text);
 }
 
