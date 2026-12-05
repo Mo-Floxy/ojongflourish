@@ -3,6 +3,12 @@ import Reveal from '../Reveal.jsx'
 
 export default function HabitStreak({ days, streak = 12, live = false }) {
   const completed = days.filter((day) => day.complete).length
+  const remaining = days.length - completed
+  const summary = live
+    ? remaining === 0
+      ? 'Every day checked in this week. Strong consistency.'
+      : `${remaining} more check-in${remaining === 1 ? '' : 's'} to close the week.`
+    : 'Momentum looks steady. One more check-in closes the week.'
 
   return (
     <Reveal className="dash-panel dash-panel--habits" delay={0.16}>
@@ -20,7 +26,7 @@ export default function HabitStreak({ days, streak = 12, live = false }) {
       <div
         className="dash-habit-grid"
         role="list"
-        aria-label={`${completed} of ${days.length} sample habit days completed`}
+        aria-label={`${completed} of ${days.length} habit days completed`}
       >
         {days.map((day) => (
           <div
@@ -40,7 +46,7 @@ export default function HabitStreak({ days, streak = 12, live = false }) {
           <strong>{completed}/{days.length}</strong>
           <span>days complete</span>
         </div>
-        <p>Momentum looks steady. One more check-in closes the week.</p>
+        <p>{summary}</p>
       </div>
     </Reveal>
   )

@@ -1,6 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, CalendarDays, Info, Plus } from 'lucide-react'
+import {
+  Activity,
+  Apple,
+  ArrowUpRight,
+  Bike,
+  CalendarDays,
+  Droplets,
+  Dumbbell,
+  Flame,
+  Footprints,
+  Info,
+  MoonStar,
+  Plus,
+  Repeat2,
+  Timer,
+} from 'lucide-react'
 import Button from '../components/Button.jsx'
 import Reveal from '../components/Reveal.jsx'
 import ActivityFeed from '../components/dashboard/ActivityFeed.jsx'
@@ -62,7 +77,38 @@ export default function Dashboard() {
   const isLive = canSave && Boolean(apiSummary?.hasData)
   const sample = sampleByPeriod[period]
   const data = isLive ? apiSummary : sample
-  const activities = [...localActivities, ...(data.activities || initialActivities)]
+
+  const metricIcons = {
+    active: Activity,
+    calories: Flame,
+    hydration: Droplets,
+    sleep: MoonStar,
+    streak: Repeat2,
+  }
+  const goalIcons = { Move: Activity, Nourish: Apple, Hydrate: Droplets, Rest: MoonStar }
+  const activityIcons = {
+    strength: Dumbbell,
+    walk: Footprints,
+    ride: Bike,
+    mobility: Timer,
+    hiit: Flame,
+    yoga: Activity,
+    sport: Footprints,
+    other: Activity,
+  }
+
+  const metrics = (data.metrics || []).map((metric) => ({
+    ...metric,
+    icon: metric.icon || metricIcons[metric.key] || Activity,
+  }))
+  const goalsData = (data.goals || sampleGoals).map((goal) => ({
+    ...goal,
+    icon: goal.icon || goalIcons[goal.label] || Activity,
+  }))
+  const activities = [...localActivities, ...(data.activities || initialActivities)].map((activity) => ({
+    ...activity,
+    icon: activity.icon || activityIcons[activity.type] || Activity,
+  }))
   const firstName = user?.name?.split(' ')[0] || 'friend'
 
   const hour = new Date().getHours()
@@ -165,8 +211,8 @@ export default function Dashboard() {
         )}
 
         <div className="dash-metrics">
-          {data.metrics.map((metric, index) => (
-            <MetricCard key={metric.key || metric.label} {...metric} delay={index * 0.05} />
+          {metrics.map(({ key, ...metric }, index) => (
+            <MetricCard key={key || metric.label} {...metric} delay={index * 0.05} />
           ))}
         </div>
 
@@ -175,7 +221,7 @@ export default function Dashboard() {
             <WeeklyActivity chart={data.chart} />
           </div>
           <div className="col-xl-4">
-            <GoalProgress goals={data.goals || sampleGoals} />
+            <GoalProgress goals={goalsData} />
           </div>
         </div>
 
@@ -184,7 +230,7 @@ export default function Dashboard() {
             <ActivityFeed activities={activities} live={isLive} />
           </div>
           <div className="col-xl-5">
-            <HabitStreak days={data.habits || sampleHabits} streak={data.streak || 12} live={isLive} />
+            <HabitStreak days={data.habits || sampleHabits} streak={isLive ? data.streak : 12} live={isLive} />
           </div>
         </div>
 

@@ -21,7 +21,7 @@ function createMoteDefs(aspect, count) {
 
   for (let i = 0; i < count; i += 1) {
     const color = Math.random() > 0.5 ? NEON : CYAN
-    const size = 0.008 + Math.random() * 0.016
+    const size = 0.005 + Math.random() * 0.009
     const speed = 0.18 + Math.random() * 0.4
     const phase = Math.random()
 
@@ -62,7 +62,7 @@ export default function NerveNetwork({ className = 'hero__nerve' }) {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
     const aspect = mount.clientWidth / mount.clientHeight || 1
-    const motes = createMoteDefs(aspect, isMobile ? 34 : 60)
+    const motes = createMoteDefs(aspect, isMobile ? 22 : 38)
 
     const scene = new THREE.Scene()
 
@@ -79,7 +79,7 @@ export default function NerveNetwork({ className = 'hero__nerve' }) {
     const renderPass = new RenderPass(scene, camera)
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(mount.clientWidth, mount.clientHeight),
-      0.85,
+      0.7,
       0.4,
       0.9
     )
@@ -96,7 +96,7 @@ export default function NerveNetwork({ className = 'hero__nerve' }) {
           blending: THREE.AdditiveBlending,
           depthWrite: false,
           transparent: true,
-          opacity: 0.95,
+          opacity: 0.85,
         })
       )
       scene.add(dot)
