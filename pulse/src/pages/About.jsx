@@ -21,16 +21,16 @@ const beliefs = [
 ]
 
 const phases = [
-  ['01', 'Foundation & Homepage'],
-  ['02', 'Authentication & Database'],
-  ['03', 'Personal Dashboard'],
-  ['04', 'Workout Studio'],
-  ['05', 'Nutrition & Hydration'],
-  ['06', 'Habits & Sleep'],
-  ['07', 'Progress Analytics'],
-  ['08', 'AI Wellness Coach'],
-  ['09', 'Challenges & Achievements'],
-  ['10', 'Testing & Deployment'],
+  ['01', 'Foundation & Homepage', 'shipped'],
+  ['02', 'Authentication & Database', 'shipped'],
+  ['03', 'Personal Dashboard', 'shipped'],
+  ['04', 'Workout Tracking', 'shipped'],
+  ['05', 'Nutrition & Hydration', 'shipped'],
+  ['06', 'Habits & Sleep', 'shipped'],
+  ['07', 'Progress Analytics', 'planned'],
+  ['08', 'AI Wellness Coach', 'planned'],
+  ['09', 'Challenges & Achievements', 'planned'],
+  ['10', 'Polish & Deployment', 'shipped'],
 ]
 
 export default function About() {
@@ -113,17 +113,18 @@ export default function About() {
             <span className="eyebrow eyebrow--lime">The roadmap</span>
             <h2 className="roadmap__title">A clear path, phase by phase.</h2>
             <p className="roadmap__intro">
-              Phase 1 is complete in this build. Everything that follows is planned as a focused,
-              connected release.
+              Phases 1–6 are live in this build: the homepage, secure accounts, your dashboard and
+              the full tracking studio for workouts, nutrition, hydration, habits and sleep. Deeper
+              analytics and coaching are planned next.
             </p>
           </Reveal>
           <div className="roadmap__grid">
-            {phases.map(([number, label], index) => (
+            {phases.map(([number, label, status], index) => (
               <Reveal key={number} delay={(index % 5) * 0.06}>
-                <div className={`roadmap-item ${index === 0 ? 'is-current' : ''}`}>
+                <div className={`roadmap-item ${status === 'shipped' ? 'is-shipped' : 'is-planned'}`}>
                   <span>{number}</span>
                   <strong>{label}</strong>
-                  {index === 0 && <em>Current phase</em>}
+                  <em>{status === 'shipped' ? 'Shipped' : 'Planned'}</em>
                 </div>
               </Reveal>
             ))}
@@ -133,7 +134,7 @@ export default function About() {
               Start Your Journey
             </Button>
             <span>
-              <MoveUpRight size={14} aria-hidden="true" /> Phase 1 foundation is ready to explore.
+              <MoveUpRight size={14} aria-hidden="true" /> Accounts, dashboard and tracking are live now.
             </span>
           </Reveal>
         </div>

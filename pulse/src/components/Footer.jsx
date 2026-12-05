@@ -128,7 +128,7 @@ export default function Footer() {
             <a href="https://unsplash.com/" target="_blank" rel="noreferrer">
               Unsplash
             </a>
-            . All dashboard data and testimonials shown are illustrative samples.
+            . Sample dashboard data is shown until you log your own; testimonials are illustrative.
           </p>
         </div>
       </div>

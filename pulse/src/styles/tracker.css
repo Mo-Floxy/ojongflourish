@@ -141,6 +141,13 @@
   color: var(--forest);
 }
 
+.tracker-alert a {
+  color: var(--forest);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .tracker-notice {
   background: var(--forest);
   color: var(--white);
@@ -211,6 +218,11 @@
 .tracker-status--unavailable {
   background: rgba(217, 152, 75, 0.14);
   color: #a4662d;
+}
+
+.tracker-status--auth {
+  background: rgba(59, 143, 123, 0.14);
+  color: #147a55;
 }
 
 .tracker-skeleton {

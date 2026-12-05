@@ -58,7 +58,7 @@ export default function HowItWorks() {
         </div>
 
         <Reveal className="how__footer" delay={0.35}>
-          <p>Phase 1 is the foundation. Your full dashboard arrives in the next phases.</p>
+          <p>Your account, dashboard and tracking studio are live now. Start with one small log and build from there.</p>
           <Button to="/get-started" variant="lime" size="sm">
             Begin your journey
           </Button>

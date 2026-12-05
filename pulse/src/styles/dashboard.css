@@ -658,7 +658,10 @@
   margin-top: 28px;
   padding: clamp(24px, 3vw, 36px);
   border-radius: 26px;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(150deg, rgba(10, 26, 18, 0.93), rgba(18, 58, 45, 0.88)),
+    url('/images/movement.jpg') center 35% / cover no-repeat;
   color: var(--white);
   box-shadow: var(--shadow-md);
 }

@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import RouteMeta from './components/RouteMeta.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
@@ -39,6 +40,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <ScrollManager />
+        <RouteMeta />
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>

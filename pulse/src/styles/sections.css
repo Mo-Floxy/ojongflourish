@@ -4,10 +4,12 @@
   min-height: 100vh;
   padding: clamp(145px, 16vh, 190px) 0 clamp(90px, 11vh, 130px);
   overflow: hidden;
+  background-color: #0a1a12;
   background:
-    radial-gradient(1100px 640px at 88% -8%, rgba(167, 244, 50, 0.16), transparent 62%),
-    radial-gradient(920px 720px at -10% 112%, rgba(59, 143, 123, 0.55), transparent 68%),
-    linear-gradient(165deg, #0a1a12 0%, #123a2d 48%, #091a13 100%);
+    radial-gradient(1100px 640px at 88% -8%, rgba(167, 244, 50, 0.18), transparent 62%),
+    radial-gradient(920px 720px at -10% 112%, rgba(59, 143, 123, 0.5), transparent 68%),
+    linear-gradient(165deg, rgba(10, 26, 18, 0.9) 0%, rgba(18, 58, 45, 0.78) 48%, rgba(9, 26, 19, 0.94) 100%),
+    url('/images/pulse-hero-alt.jpg') center 28% / cover no-repeat;
   color: var(--white);
 }
 
@@ -723,7 +725,10 @@
 .mini--spark i:nth-child(4) { top: 28px; left: 20px; width: 14px; height: 14px; }
 
 .feature-card--cta {
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(160deg, rgba(10, 26, 18, 0.9), rgba(18, 58, 45, 0.86)),
+    url('/images/nutrition-preview.jpg') center 35% / cover no-repeat;
   border-color: var(--forest);
   color: var(--white);
 }
@@ -786,7 +791,10 @@
 .how {
   position: relative;
   overflow: hidden;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(180deg, rgba(10, 26, 18, 0.92), rgba(15, 31, 22, 0.86) 55%, rgba(18, 58, 45, 0.8)),
+    url('/images/movement.jpg') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -986,7 +994,10 @@
   display: flex;
   flex-direction: column;
   padding: 26px 18px;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(180deg, rgba(10, 26, 18, 0.94), rgba(18, 58, 45, 0.9)),
+    url('/images/wellness-overview.jpg') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -1383,7 +1394,10 @@
   overflow: hidden;
   padding: clamp(70px, 9vw, 110px) 24px;
   border-radius: 40px;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(160deg, rgba(10, 26, 18, 0.9), rgba(18, 58, 45, 0.84)),
+    url('/images/pulse-hero.jpg') center 30% / cover no-repeat;
   color: var(--white);
   text-align: center;
 }

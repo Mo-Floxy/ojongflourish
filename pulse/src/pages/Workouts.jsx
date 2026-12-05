@@ -4,32 +4,32 @@ import TopicPage from '../components/TopicPage.jsx'
 export default function Workouts() {
   return (
     <TopicPage
-      eyebrow="Workout Studio · Phase 4"
+      eyebrow="Workout Studio · Live"
       title={<>Train with intention, not guesswork.</>}
-      description="A calm, focused studio for strength, mobility and movement. PULSE will bring your exercise library, plans, timers and history into one clear place."
+      description="A calm, focused studio for strength, mobility and movement. Log sessions in seconds and see your active minutes and calories add up."
       image="/images/pulse-hero-alt.jpg"
       imageAlt="Athlete training in a modern gym"
-      imageLabel="PREVIEW · WORKOUT STUDIO"
+      imageLabel="LIVE · WORKOUT STUDIO"
       points={[
         {
           icon: Dumbbell,
-          title: 'An exercise library that makes sense',
-          text: 'Browse movements by goal, muscle group and equipment with clear, practical guidance.',
+          title: 'Log any session in seconds',
+          text: 'Choose strength, walk, ride, mobility, HIIT, yoga or sport, then add duration, effort and calories.',
         },
         {
           icon: ListChecks,
-          title: 'Plans built for real schedules',
-          text: 'Follow structured weekly plans or shape sessions around the time you actually have.',
+          title: 'A clean session history',
+          text: 'Review your latest workouts and remove anything you logged by mistake — your history stays private.',
         },
         {
           icon: Clock3,
-          title: 'Timers and history included',
-          text: 'Keep rest timers, sets and past sessions together so every workout builds on the last.',
+          title: 'Weekly totals that make sense',
+          text: 'Your dashboard tracks active minutes, calories burned and recent activity against your movement goal.',
         },
       ]}
       related={['workout-studio', 'progress-analytics', 'sleep-tracking']}
       ctaTitle="Stronger starts with a plan."
-      ctaText="The Workout Studio is planned for Phase 4 of the PULSE roadmap."
+      ctaText="Workout logging is live in your tracking studio. Create an account to log your first session."
     />
   )
 }

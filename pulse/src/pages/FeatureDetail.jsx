@@ -5,15 +5,17 @@ import Reveal from '../components/Reveal.jsx'
 import { features, getFeature } from '../data/features.js'
 import NotFound from './NotFound.jsx'
 
-const phaseBySlug = {
-  'workout-studio': 'Phase 4',
-  'nutrition-tracker': 'Phase 5',
-  'hydration-tracker': 'Phase 5',
-  'habit-builder': 'Phase 6',
-  'sleep-tracking': 'Phase 6',
-  'progress-analytics': 'Phase 7',
-  'ai-wellness-coach': 'Phase 8',
+const statusBySlug = {
+  'workout-studio': 'Live in your tracker',
+  'nutrition-tracker': 'Live in your tracker',
+  'hydration-tracker': 'Live in your tracker',
+  'habit-builder': 'Live in your tracker',
+  'sleep-tracking': 'Live in your tracker',
+  'progress-analytics': 'On the roadmap',
+  'ai-wellness-coach': 'On the roadmap',
 }
+
+const liveSlugs = ['workout-studio', 'nutrition-tracker', 'hydration-tracker', 'habit-builder', 'sleep-tracking']
 
 export default function FeatureDetail() {
   const { slug } = useParams()
@@ -24,6 +26,7 @@ export default function FeatureDetail() {
   const index = features.findIndex((item) => item.slug === slug)
   const next = features[(index + 1) % features.length]
   const Icon = feature.icon
+  const isLive = liveSlugs.includes(slug)
 
   return (
     <>
@@ -34,7 +37,7 @@ export default function FeatureDetail() {
             <Link to="/#features" className="back-link">
               <ArrowLeft size={16} aria-hidden="true" /> All features
             </Link>
-            <span className="eyebrow eyebrow--lime">{phaseBySlug[slug]} · Feature preview</span>
+            <span className="eyebrow eyebrow--lime">{statusBySlug[slug]}</span>
             <h1>{feature.name}</h1>
             <p>{feature.detail}</p>
             <div className="page-hero__actions">
@@ -73,8 +76,9 @@ export default function FeatureDetail() {
                   ))}
                 </ul>
                 <p className="feature-detail__note">
-                  This is a Phase 1 preview. The interactive tools arrive in their planned roadmap
-                  phase.
+                  {isLive
+                    ? 'This tool is live inside your tracking studio. Create an account to start logging.'
+                    : 'This feature is on the roadmap and will arrive in a future release. Everything already tracked in your dashboard stays available.'}
                 </p>
               </Reveal>
             </div>

@@ -208,6 +208,13 @@ export default function Tracker() {
     setStatus('loading')
     setNotice('')
 
+    if (!user) {
+      setStatus('auth')
+      return () => {
+        active = false
+      }
+    }
+
     loaders[activeTab]()
       .then((result) => {
         if (!active) return
@@ -256,7 +263,7 @@ export default function Tracker() {
             <Link to="/dashboard" className="tracker-back">
               <ArrowLeft size={16} aria-hidden="true" /> Back to dashboard
             </Link>
-            <span className="eyebrow eyebrow--lime">Tracking studio · Phase 05</span>
+            <span className="eyebrow eyebrow--lime">Tracking studio</span>
             <h1>Small logs. Clear progress, {firstName}.</h1>
             <p>Everything you save here updates your dashboard immediately. Your data stays private.</p>
           </div>
@@ -293,6 +300,18 @@ export default function Tracker() {
           </div>
         )}
 
+        {status === 'auth' && (
+          <div className="tracker-alert" role="status">
+            <Info size={18} aria-hidden="true" />
+            <div>
+              <strong>Sign in to save your progress</strong>
+              <span>
+                <Link to="/login">Sign in to PULSE</Link> or create an account to log entries.
+              </span>
+            </div>
+          </div>
+        )}
+
         {notice && (
           <div className="tracker-notice" role="status" aria-live="polite">
             <Info size={16} aria-hidden="true" /> {notice}
@@ -315,7 +334,13 @@ export default function Tracker() {
                     <p>{tab.caption}</p>
                   </div>
                   <span className={`tracker-status tracker-status--${status}`}>
-                    {status === 'loading' ? 'Loading' : status === 'ready' ? 'Connected' : 'Offline'}
+                    {status === 'loading'
+                      ? 'Loading'
+                      : status === 'ready'
+                        ? 'Connected'
+                        : status === 'auth'
+                          ? 'Sign in'
+                          : 'Offline'}
                   </span>
                 </div>
 
@@ -325,7 +350,7 @@ export default function Tracker() {
                     <span>Loading your tracker…</span>
                   </div>
                 ) : (
-                  <fieldset className="tracker-lock" disabled={status === 'unavailable'}>
+                  <fieldset className="tracker-lock" disabled={status !== 'ready'}>
                     {activeTab === 'workout' && <WorkoutForm onSaved={() => refresh('workout')} />}
                     {activeTab === 'meal' && <MealForm onSaved={() => refresh('meal')} />}
                     {activeTab === 'hydration' && <HydrationForm onSaved={() => refresh('hydration')} />}

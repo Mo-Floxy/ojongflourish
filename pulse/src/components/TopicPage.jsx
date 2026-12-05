@@ -14,7 +14,7 @@ export default function TopicPage({
   points,
   related = [],
   ctaTitle = 'Ready to find your rhythm?',
-  ctaText = 'PULSE is being built one thoughtful phase at a time.',
+  ctaText = 'Create your free account to start tracking movement, meals, water, habits and sleep.',
 }) {
   const relatedFeatures = related
     .map((slug) => features.find((feature) => feature.slug === slug))

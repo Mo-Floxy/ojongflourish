@@ -146,10 +146,12 @@ pulse/
 
 ## Roadmap status
 
-Phases 1 through 4 are implemented. The dashboard shows clearly labeled sample data until MySQL is
-configured and the first entry is logged, then automatically switches to saved per-user data.
-Dedicated UI screens for nutrition, hydration, habits, sleep and weight entry are the next step;
-their authenticated APIs already exist and are documented above.
+Phases 1 through 5 are implemented: homepage, accounts, dashboard and the full tracking studio for
+workouts, meals, water, habits, sleep, weight and targets. The dashboard shows clearly labeled sample
+data until MySQL is configured and the first entry is logged, then automatically switches to saved
+per-user data. Progress analytics, AI coaching and challenges remain planned.
 
-Photography is bundled locally from Unsplash. Marketing testimonials and any unauthenticated preview
-data are illustrative samples, not real user information.
+Photography is bundled locally from Unsplash. Forest-toned feature sections, page heroes and auth
+screens use photo backdrops with dark gradient overlays; the footer stays a flat forest panel.
+Marketing testimonials and any unauthenticated preview data are illustrative samples, not real user
+information.

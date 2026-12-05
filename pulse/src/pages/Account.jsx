@@ -139,7 +139,7 @@ export default function Account() {
               <Button to="/track" variant="lime" size="sm" icon={ArrowUpRight} className="mt-3">
                 Open tracker
               </Button>
-              <span className="account-next__phase">Phase 05</span>
+              <span className="account-next__phase">Live now</span>
             </Reveal>
           </div>
 

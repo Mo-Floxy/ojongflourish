@@ -45,7 +45,7 @@ export default function DashboardPreview() {
                 Your progress, <em>beautifully clear.</em>
               </span>
             }
-            description="A glimpse of the personal dashboard coming in Phase 3. Every number below is demonstration data — not a real user account."
+            description="A glimpse of the personal dashboard you get after signing up. Every number below is demonstration data; your own account starts with this sample until you log your first entry."
           />
           <Reveal delay={0.2}>
             <span className="demo-badge">DEMO DATA · ILLUSTRATIVE ONLY</span>
@@ -165,11 +165,11 @@ export default function DashboardPreview() {
 
         <Reveal className="preview__footer" delay={0.25}>
           <p>
-            This preview is for demonstration purposes. No login, personal data or live tracking is
-            included in Phase 1.
+            This sample preview is for demonstration. Sign in to replace it with your own tracked
+            data — accounts and live tracking are available now.
           </p>
-          <Button to="/features/progress-analytics" variant="dark" size="sm">
-            Explore analytics
+          <Button to="/dashboard" variant="dark" size="sm">
+            Open your dashboard
           </Button>
         </Reveal>
       </div>

@@ -15,15 +15,15 @@ export const features = [
     icon: Activity,
     tagline: 'Train with intention.',
     description:
-      'A focused space for exercise libraries, guided plans, rest timers and your complete workout history.',
+      'Log strength, walks, rides and mobility sessions, then see your active minutes and calories add up.',
     detail:
-      'Build a week that fits your life. Browse movements by goal and equipment, follow a structured plan, and keep every session in one clear history.',
+      'Choose an activity, add duration, effort and calories, and save it in seconds. Your dashboard turns everyday sessions into weekly totals you can actually use.',
     accent: 'emerald',
-    stat: '40+ movements',
+    stat: 'Every session counts',
     highlights: [
-      'Exercise library with clear guidance',
-      'Flexible plans for every schedule',
-      'Built-in timers and session history',
+      'Quick workout logging',
+      'Duration, effort and calories',
+      'Recent session history',
     ],
   },
   {
@@ -32,15 +32,15 @@ export const features = [
     icon: Apple,
     tagline: 'Fuel the right way.',
     description:
-      'Log meals, understand calories and macros, and see the bigger picture of how you eat.',
+      'Log meals with calories and macros, and keep your daily nutrition goal in view.',
     detail:
-      'Move beyond counting. PULSE turns everyday meals into simple, useful insight so you can fuel training, recovery and steady energy.',
+      'Add what you ate, the meal type and the numbers that matter. PULSE keeps protein, carbs and fats alongside your daily target so the picture stays clear.',
     accent: 'lime',
-    stat: 'Macros made simple',
+    stat: 'Calories and macros',
     highlights: [
       'Quick meal logging',
-      'Calorie and macro breakdowns',
-      'Patterns you can actually use',
+      'Protein, carbs and fat totals',
+      'Daily nutrition goal',
     ],
   },
   {
@@ -49,15 +49,15 @@ export const features = [
     icon: Droplets,
     tagline: 'Small sips, big difference.',
     description:
-      'Set a daily water goal, log your intake and keep hydration visible throughout the day.',
+      'Log water in seconds and watch your daily hydration target fill up.',
     detail:
-      'Hydration is easy to forget. A calm, visual tracker keeps it in view without turning wellness into another chore.',
+      'Tap a glass preset or enter any amount. Your dashboard keeps today’s intake and weekly hydration progress visible without turning it into a chore.',
     accent: 'blue',
     stat: 'Daily water goals',
     highlights: [
-      'Personal daily targets',
-      'One-tap water logging',
-      'Gentle progress reminders',
+      'One-tap glass presets',
+      'Custom amounts',
+      'Daily hydration progress',
     ],
   },
   {
@@ -66,15 +66,15 @@ export const features = [
     icon: Repeat2,
     tagline: 'Consistency, built in.',
     description:
-      'Create daily routines, protect your streaks and celebrate the small wins that compound.',
+      'Create daily routines, check in with one tap and protect the streak you are building.',
     detail:
-      'Lasting change is built one repeatable day at a time. Design routines that fit your rhythm and watch momentum take shape.',
+      'Small, repeatable actions are easier to keep than big resolutions. Add a habit, check in each day and watch your consistency take shape.',
     accent: 'amber',
     stat: 'Streaks that stick',
     highlights: [
       'Daily habit check-ins',
       'Visual streak tracking',
-      'Flexible weekly routines',
+      'Simple habit list',
     ],
   },
   {
@@ -83,15 +83,15 @@ export const features = [
     icon: MoonStar,
     tagline: 'Recover on purpose.',
     description:
-      'Record sleep, spot patterns and connect rest with the way you feel and perform.',
+      'Record sleep hours and quality, and see how rest lines up with your energy.',
     detail:
-      'Better days begin with better recovery. Keep a simple sleep record and understand how rest interacts with your energy.',
+      'Keep a simple nightly record with optional notes. Your dashboard turns it into an average so patterns are easier to spot.',
     accent: 'violet',
-    stat: 'Nightly insight',
+    stat: 'Nightly records',
     highlights: [
       'Simple sleep records',
-      'Weekly sleep patterns',
-      'Recovery-focused routines',
+      'Quality notes',
+      'Weekly sleep average',
     ],
   },
   {

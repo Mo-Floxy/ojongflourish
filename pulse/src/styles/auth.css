@@ -4,7 +4,10 @@
   min-height: 100vh;
   padding: clamp(140px, 16vh, 190px) 0 clamp(80px, 10vw, 120px);
   overflow: hidden;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(150deg, rgba(10, 26, 18, 0.94), rgba(18, 58, 45, 0.88)),
+    url('/images/recovery.jpg') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -431,7 +434,10 @@
   position: relative;
   margin-top: 20px;
   overflow: hidden;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(160deg, rgba(10, 26, 18, 0.92), rgba(18, 58, 45, 0.88)),
+    url('/images/recovery.jpg') center 35% / cover no-repeat;
   color: var(--white);
   border-color: var(--forest);
 }
@@ -480,7 +486,10 @@
   gap: 14px;
   min-height: 72vh;
   padding: 150px 20px 90px;
-  background: var(--forest);
+  background-color: var(--forest);
+  background:
+    linear-gradient(160deg, rgba(10, 26, 18, 0.94), rgba(18, 58, 45, 0.9)),
+    url('/images/pulse-hero-alt.jpg') center 30% / cover no-repeat;
   color: var(--white);
 }
 

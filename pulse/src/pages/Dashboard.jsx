@@ -112,7 +112,7 @@ export default function Dashboard() {
       : {
           title: 'SAMPLE DATA · ILLUSTRATIVE ONLY',
           text: 'Metrics below are a preview. Connect MySQL and log an activity to make them yours.',
-          badge: 'Phase 05 preview',
+          badge: 'Sample preview',
         }
 
   return (
@@ -121,7 +121,7 @@ export default function Dashboard() {
       <div className="container">
         <Reveal className="dashboard-intro">
           <div>
-            <span className="eyebrow eyebrow--lime">Your dashboard · Phase 05</span>
+            <span className="eyebrow eyebrow--lime">Your dashboard</span>
             <h1>{greeting}, {firstName}.</h1>
             <p>One calm place to see your movement, fuel, hydration and recovery at a glance.</p>
           </div>
