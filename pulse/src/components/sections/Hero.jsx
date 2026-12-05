@@ -27,6 +27,7 @@ export default function Hero() {
       <div className="hero__ambient hero__ambient--one" aria-hidden="true" />
       <div className="hero__ambient hero__ambient--two" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
+      <NerveNetwork className="hero__nerve-bg" />
 
       <div className="container hero__container">
         <div className="row align-items-center g-5">
@@ -91,7 +92,18 @@ export default function Hero() {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="hero__image-wrap">
-                <NerveNetwork />
+                <img
+                  src="/images/uploads/training.png"
+                  alt="Dumbbell and shaker in a dark gym setting"
+                  className="hero__image"
+                  width="525"
+                  height="340"
+                />
+                <div className="hero__image-shade" aria-hidden="true" />
+                <div className="hero__image-caption">
+                  <span>STRONGER, EVERY DAY</span>
+                  <span className="hero__image-line" aria-hidden="true" />
+                </div>
               </div>
 
               <motion.div
