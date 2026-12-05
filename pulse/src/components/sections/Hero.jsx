@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Flame, HeartPulse, Play, TrendingUp } from 'lucide-react'
 import Button from '../Button.jsx'
+import NerveNetwork from './NerveNetwork.jsx'
 
 const containerVariants = {
   hidden: {},
@@ -90,18 +91,7 @@ export default function Hero() {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="hero__image-wrap">
-                <img
-                  src="/images/uploads/training.png"
-                  alt="Dumbbell and shaker in a dark gym setting"
-                  className="hero__image"
-                  width="525"
-                  height="340"
-                />
-                <div className="hero__image-shade" aria-hidden="true" />
-                <div className="hero__image-caption">
-                  <span>STRONGER, EVERY DAY</span>
-                  <span className="hero__image-line" aria-hidden="true" />
-                </div>
+                <NerveNetwork />
               </div>
 
               <motion.div
