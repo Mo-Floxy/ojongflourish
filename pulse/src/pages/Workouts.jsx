@@ -7,8 +7,8 @@ export default function Workouts() {
       eyebrow="Workout Studio · Live"
       title={<>Train with intention, not guesswork.</>}
       description="A calm, focused studio for strength, mobility and movement. Log sessions in seconds and see your active minutes and calories add up."
-      image="/images/pulse-hero-alt.jpg"
-      imageAlt="Athlete training in a modern gym"
+      image="/images/uploads/training.png"
+      imageAlt="Dumbbell and shaker ready for a training session"
       imageLabel="LIVE · WORKOUT STUDIO"
       points={[
         {

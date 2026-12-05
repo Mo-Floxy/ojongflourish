@@ -7,8 +7,8 @@ export default function Nutrition() {
       eyebrow="Nutrition & Hydration · Live"
       title={<>Fuel your day with clarity.</>}
       description="Logging food and water should be useful, not exhausting. PULSE turns everyday entries into simple totals you can act on."
-      image="/images/nutrition-preview.jpg"
-      imageAlt="Fresh, colorful healthy meal bowl on a light table"
+      image="/images/uploads/meal.png"
+      imageAlt="Fresh, colorful healthy meal on a dark table"
       imageLabel="LIVE · NUTRITION TRACKER"
       points={[
         {

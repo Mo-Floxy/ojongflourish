@@ -4,7 +4,9 @@
   min-height: 100vh;
   padding: clamp(140px, 16vh, 190px) 0 clamp(80px, 10vw, 130px);
   overflow: hidden;
-  background: var(--soft-white);
+  background:
+    radial-gradient(900px 620px at -6% -8%, rgba(163, 255, 18, 0.07), transparent 60%),
+    var(--bg);
 }
 
 .tracker-page__glow {
@@ -14,7 +16,7 @@
   width: 720px;
   height: 720px;
   border-radius: 50%;
-  background: rgba(59, 143, 123, 0.12);
+  background: rgba(101, 216, 60, 0.12);
   filter: blur(110px);
   pointer-events: none;
 }
@@ -66,7 +68,7 @@
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--card);
   color: var(--sage);
   font-size: 0.8rem;
   font-weight: 700;
@@ -88,7 +90,7 @@
   padding: 0 18px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--card);
   color: var(--sage);
   font-size: 0.82rem;
   font-weight: 800;
@@ -97,18 +99,18 @@
 }
 
 .tracker-tabs button:hover {
-  border-color: rgba(59, 143, 123, 0.35);
-  color: var(--forest);
+  border-color: rgba(163, 255, 18, 0.35);
+  color: var(--text);
 }
 
 .tracker-tabs button.is-active {
-  border-color: var(--forest);
-  background: var(--forest);
-  color: var(--white);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #05100a;
 }
 
 .tracker-tabs button.is-active svg {
-  color: var(--lime);
+  color: #05100a;
 }
 
 .tracker-alert,
@@ -125,7 +127,7 @@
 .tracker-alert {
   border: 1px solid rgba(217, 152, 75, 0.35);
   background: rgba(217, 152, 75, 0.1);
-  color: #8a5a1f;
+  color: #f0b875;
 }
 
 .tracker-alert strong {
@@ -137,12 +139,12 @@
 .tracker-alert code {
   padding: 2px 6px;
   border-radius: 6px;
-  background: rgba(15, 31, 22, 0.08);
-  color: var(--forest);
+  background: rgba(245, 248, 244, 0.08);
+  color: var(--text);
 }
 
 .tracker-alert a {
-  color: var(--forest);
+  color: var(--text);
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -163,7 +165,7 @@
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: var(--white);
+  background: var(--card);
   box-shadow: var(--shadow-sm);
 }
 
@@ -211,18 +213,18 @@
 }
 
 .tracker-status--ready {
-  background: rgba(59, 143, 123, 0.12);
-  color: #147a55;
+  background: rgba(101, 216, 60, 0.12);
+  color: var(--accent-2);
 }
 
 .tracker-status--unavailable {
   background: rgba(217, 152, 75, 0.14);
-  color: #a4662d;
+  color: #f0b875;
 }
 
 .tracker-status--auth {
-  background: rgba(59, 143, 123, 0.14);
-  color: #147a55;
+  background: rgba(101, 216, 60, 0.14);
+  color: var(--accent-2);
 }
 
 .tracker-skeleton {
@@ -259,9 +261,9 @@
 .tracker-choices legend {
   display: block;
   margin-bottom: 8px;
-  color: var(--forest);
+  color: var(--text);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .tracker-field input,
@@ -269,19 +271,19 @@
   width: 100%;
   min-height: 52px;
   padding: 0 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--soft-white);
-  color: var(--forest);
+  background: var(--bg-2);
+  color: var(--text);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .tracker-field input:focus,
 .tracker-field select:focus {
-  border-color: var(--emerald);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(59, 143, 123, 0.13);
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(163, 255, 18, 0.13);
 }
 
 .tracker-field small {
@@ -310,7 +312,7 @@
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--soft-white);
+  background: var(--bg-2);
   color: var(--sage);
   font-size: 0.8rem;
   font-weight: 700;
@@ -318,9 +320,9 @@
 }
 
 .tracker-choices__options label.is-selected {
-  border-color: var(--emerald);
-  background: rgba(59, 143, 123, 0.12);
-  color: #147a55;
+  border-color: var(--accent);
+  background: rgba(163, 255, 18, 0.12);
+  color: var(--accent);
 }
 
 .tracker-choices__options input {
@@ -349,7 +351,7 @@
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--card);
   color: var(--sage);
   font-size: 0.76rem;
   font-weight: 800;
@@ -358,9 +360,9 @@
 
 .tracker-quick-amounts button:hover,
 .tracker-quick-amounts button.is-active {
-  border-color: rgba(59, 143, 123, 0.4);
-  background: rgba(59, 143, 123, 0.1);
-  color: #147a55;
+  border-color: rgba(163, 255, 18, 0.45);
+  background: rgba(163, 255, 18, 0.1);
+  color: var(--accent);
 }
 
 .tracker-count {
@@ -371,7 +373,7 @@
   min-height: 34px;
   padding: 0 10px;
   border-radius: 999px;
-  background: var(--soft-white);
+  background: var(--bg-2);
   color: var(--sage);
   font-size: 0.76rem;
   font-weight: 800;
@@ -384,13 +386,13 @@
   padding: 40px 20px;
   border: 1px dashed var(--line);
   border-radius: 18px;
-  background: var(--soft-white);
+  background: var(--bg-2);
   color: var(--sage);
   text-align: center;
 }
 
 .tracker-empty strong {
-  color: var(--forest);
+  color: var(--text);
 }
 
 .tracker-entries {
@@ -405,7 +407,7 @@
   gap: 14px;
   padding: 16px;
   border-radius: 16px;
-  background: var(--soft-white);
+  background: var(--bg-2);
 }
 
 .tracker-entry__body {
@@ -424,7 +426,7 @@
 }
 
 .tracker-entry__title span {
-  color: #147a55;
+  color: var(--accent-2);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: capitalize;
@@ -454,7 +456,7 @@
 
 .tracker-entry__delete:hover {
   background: rgba(217, 75, 75, 0.08);
-  color: #b54848;
+  color: #ff8f8f;
 }
 
 .tracker-habits {
@@ -483,7 +485,7 @@
 .tracker-habits__empty {
   padding: 18px;
   border-radius: 14px;
-  background: var(--soft-white);
+  background: var(--bg-2);
   color: var(--sage);
   font-size: 0.8rem;
 }
@@ -500,12 +502,12 @@
   padding: 6px 10px 6px 6px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--white);
+  background: var(--card);
 }
 
 .tracker-habits li.is-done {
-  border-color: rgba(59, 143, 123, 0.35);
-  background: rgba(59, 143, 123, 0.06);
+  border-color: rgba(101, 216, 60, 0.35);
+  background: rgba(101, 216, 60, 0.06);
 }
 
 .tracker-habit-toggle {
@@ -517,7 +519,7 @@
   padding: 6px;
   border: 0;
   background: transparent;
-  color: var(--forest);
+  color: var(--text);
   font-size: 0.84rem;
   font-weight: 700;
   text-align: left;
@@ -530,7 +532,7 @@
 }
 
 .tracker-habits li.is-done .tracker-habit-toggle svg {
-  color: #147a55;
+  color: var(--accent-2);
 }
 
 .tracker-card--aside h2 {
@@ -572,13 +574,13 @@
 .tracker-inline-link {
   display: inline-flex;
   margin-top: 24px;
-  color: #147a55;
+  color: var(--accent-2);
   font-size: 0.82rem;
   font-weight: 800;
 }
 
 .tracker-inline-link:hover {
-  color: var(--forest);
+  color: var(--accent);
 }
 
 @keyframes spin {

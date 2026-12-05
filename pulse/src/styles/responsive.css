@@ -164,7 +164,7 @@
 
   .hero__image-wrap {
     height: 440px;
-    border-radius: 170px 170px 28px 28px;
+    border-radius: 28px;
   }
 
   .float-card {
@@ -354,7 +354,7 @@
 
   .hero__image-wrap {
     height: 380px;
-    border-radius: 130px 130px 24px 24px;
+    border-radius: 24px;
   }
 
   .float-card--activity {

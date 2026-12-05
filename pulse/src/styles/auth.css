@@ -6,8 +6,8 @@
   overflow: hidden;
   background-color: var(--forest);
   background:
-    linear-gradient(150deg, rgba(10, 26, 18, 0.94), rgba(18, 58, 45, 0.88)),
-    url('/images/recovery.jpg') center 30% / cover no-repeat;
+    linear-gradient(150deg, rgba(7, 17, 15, 0.94), rgba(16, 39, 32, 0.88)),
+    url('/images/uploads/lifestyle.png') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -18,7 +18,7 @@
   width: 720px;
   height: 720px;
   border-radius: 50%;
-  background: rgba(59, 143, 123, 0.15);
+  background: rgba(101, 216, 60, 0.15);
   filter: blur(100px);
   pointer-events: none;
 }
@@ -27,9 +27,10 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: 34px;
-  background: var(--white);
-  color: var(--forest);
+  background: var(--section);
+  color: var(--text);
   box-shadow: var(--shadow-lg);
 }
 
@@ -89,7 +90,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 31, 22, 0.96) 4%, rgba(15, 31, 22, 0.12) 70%);
+  background: linear-gradient(to top, rgba(7, 17, 15, 0.96) 4%, rgba(7, 17, 15, 0.12) 70%);
 }
 
 .auth-shell__aside-content {
@@ -107,7 +108,7 @@
 .auth-shell__aside-content > p {
   max-width: 460px;
   margin-top: 12px;
-  color: rgba(234, 243, 231, 0.68);
+  color: rgba(245, 248, 244, 0.68);
   font-size: 0.92rem;
 }
 
@@ -122,7 +123,7 @@
   align-items: flex-start;
   gap: 12px;
   font-size: 0.86rem;
-  color: rgba(234, 243, 231, 0.86);
+  color: rgba(245, 248, 244, 0.86);
 }
 
 .auth-shell__aside-content li svg {
@@ -140,31 +141,31 @@
 .auth-focus legend {
   display: block;
   margin-bottom: 8px;
-  color: var(--forest);
+  color: var(--text);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .auth-field input {
   width: 100%;
   min-height: 52px;
   padding: 0 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--soft-white);
-  color: var(--forest);
+  background: var(--bg-2);
+  color: var(--text);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .auth-field input::placeholder {
-  color: rgba(95, 116, 105, 0.65);
+  color: rgba(168, 183, 174, 0.6);
 }
 
 .auth-field input:focus {
-  border-color: var(--emerald);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(59, 143, 123, 0.13);
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(163, 255, 18, 0.13);
 }
 
 .auth-field input[aria-invalid='true'] {
@@ -196,7 +197,7 @@
 
 .auth-field__password button:hover {
   color: var(--emerald);
-  background: rgba(59, 143, 123, 0.08);
+  background: rgba(101, 216, 60, 0.08);
 }
 
 .auth-focus {
@@ -219,7 +220,7 @@
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--soft-white);
+  background: var(--bg-2);
   color: var(--sage);
   font-size: 0.84rem;
   font-weight: 700;
@@ -235,9 +236,9 @@
 }
 
 .auth-focus__option.is-selected {
-  border-color: var(--emerald);
-  background: rgba(59, 143, 123, 0.11);
-  color: #147a55;
+  border-color: var(--accent);
+  background: rgba(163, 255, 18, 0.12);
+  color: var(--accent);
 }
 
 .auth-focus__option:focus-within {
@@ -286,13 +287,13 @@
 .form-message--error {
   border: 1px solid rgba(217, 132, 132, 0.35);
   background: rgba(217, 132, 132, 0.09);
-  color: #9b4444;
+  color: #ff9b9b;
 }
 
 .form-message--success {
-  border: 1px solid rgba(59, 143, 123, 0.3);
-  background: rgba(59, 143, 123, 0.1);
-  color: #147a55;
+  border: 1px solid rgba(101, 216, 60, 0.3);
+  background: rgba(101, 216, 60, 0.1);
+  color: var(--accent-2);
 }
 
 .form-message ul {
@@ -309,7 +310,9 @@
   min-height: 100vh;
   padding: clamp(140px, 16vh, 190px) 0 clamp(80px, 10vw, 120px);
   overflow: hidden;
-  background: var(--soft-white);
+  background:
+    radial-gradient(900px 600px at 108% -10%, rgba(163, 255, 18, 0.08), transparent 60%),
+    var(--bg);
 }
 
 .account-page__glow {
@@ -319,7 +322,7 @@
   width: 720px;
   height: 720px;
   border-radius: 50%;
-  background: rgba(59, 143, 123, 0.12);
+  background: rgba(101, 216, 60, 0.12);
   filter: blur(100px);
   pointer-events: none;
 }
@@ -357,7 +360,7 @@
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: var(--white);
+  background: var(--card);
   box-shadow: var(--shadow-sm);
 }
 
@@ -372,8 +375,9 @@
   height: 78px;
   margin: 0 auto 20px;
   border-radius: 24px;
-  background: var(--forest);
-  color: var(--lime);
+  background: rgba(163, 255, 18, 0.1);
+  border: 1px solid var(--border);
+  color: var(--accent);
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
@@ -424,8 +428,8 @@
   margin-top: 24px;
   padding: 11px 14px;
   border-radius: 12px;
-  background: rgba(59, 143, 123, 0.09);
-  color: #147a55;
+  background: rgba(101, 216, 60, 0.09);
+  color: var(--accent-2);
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -436,8 +440,8 @@
   overflow: hidden;
   background-color: var(--forest);
   background:
-    linear-gradient(160deg, rgba(10, 26, 18, 0.92), rgba(18, 58, 45, 0.88)),
-    url('/images/recovery.jpg') center 35% / cover no-repeat;
+    linear-gradient(160deg, rgba(7, 17, 15, 0.92), rgba(16, 39, 32, 0.88)),
+    url('/images/uploads/heart.png') center 35% / cover no-repeat;
   color: var(--white);
   border-color: var(--forest);
 }
@@ -453,7 +457,7 @@
 
 .account-next p {
   margin-top: 8px;
-  color: rgba(234, 243, 231, 0.62);
+  color: rgba(245, 248, 244, 0.62);
   font-size: 0.86rem;
 }
 
@@ -462,7 +466,7 @@
   margin-top: 20px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(167, 244, 50, 0.25);
+  border: 1px solid rgba(163, 255, 18, 0.25);
   color: var(--lime);
   font-size: 0.68rem;
   font-weight: 800;
@@ -488,8 +492,8 @@
   padding: 150px 20px 90px;
   background-color: var(--forest);
   background:
-    linear-gradient(160deg, rgba(10, 26, 18, 0.94), rgba(18, 58, 45, 0.9)),
-    url('/images/pulse-hero-alt.jpg') center 30% / cover no-repeat;
+    linear-gradient(160deg, rgba(7, 17, 15, 0.94), rgba(16, 39, 32, 0.9)),
+    url('/images/uploads/app.png') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -499,7 +503,7 @@
 }
 
 .route-loader span {
-  color: rgba(234, 243, 231, 0.65);
+  color: rgba(245, 248, 244, 0.65);
   font-size: 0.9rem;
 }
 

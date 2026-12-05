@@ -52,7 +52,7 @@ export default function Hero() {
               </motion.h1>
 
               <motion.p className="hero__text" variants={itemVariants}>
-                One space to move better, eat smarter, build healthy habits, and become your
+                One space to move better, eat smarter, build stronger habits, and become your
                 strongest self.
               </motion.p>
 
@@ -91,11 +91,11 @@ export default function Hero() {
             >
               <div className="hero__image-wrap">
                 <img
-                  src="/images/pulse-hero.jpg"
-                  alt="Athlete training with focus in a bright studio"
+                  src="/images/uploads/training.png"
+                  alt="Dumbbell and shaker in a dark gym setting"
                   className="hero__image"
-                  width="1400"
-                  height="933"
+                  width="525"
+                  height="340"
                 />
                 <div className="hero__image-shade" aria-hidden="true" />
                 <div className="hero__image-caption">

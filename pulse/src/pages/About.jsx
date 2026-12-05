@@ -56,10 +56,10 @@ export default function About() {
             <div className="col-lg-6">
               <Reveal className="about-story__image">
                 <img
-                  src="/images/movement.jpg"
-                  alt="Person moving mindfully in a bright studio"
-                  width="1400"
-                  height="933"
+                  src="/images/uploads/pushup.png"
+                  alt="Person training with a push-up in a moody studio"
+                  width="525"
+                  height="285"
                   loading="lazy"
                 />
               </Reveal>

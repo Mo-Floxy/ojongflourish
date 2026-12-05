@@ -7,8 +7,8 @@ export default function Wellness() {
       eyebrow="Habits & Sleep · Live"
       title={<>Wellness is more than movement.</>}
       description="Lasting progress lives in the small things you repeat. PULSE keeps habits, check-ins and sleep records simple, private and easy to review."
-      image="/images/recovery.jpg"
-      imageAlt="Person meditating in a quiet, naturally lit space"
+      image="/images/uploads/sleep.png"
+      imageAlt="Woman resting peacefully in a calm, dark bedroom"
       imageLabel="LIVE · HABITS & SLEEP"
       points={[
         {

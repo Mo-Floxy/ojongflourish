@@ -30,10 +30,10 @@ export default function Overview() {
             <Reveal className="overview__visual">
               <div className="overview__image-frame">
                 <img
-                  src="/images/wellness-overview.jpg"
-                  alt="Person stretching in a calm, sunlit wellness studio"
-                  width="1400"
-                  height="933"
+                  src="/images/uploads/app.png"
+                  alt="PULSE app open on a phone in a dark gym setting"
+                  width="525"
+                  height="245"
                   loading="lazy"
                 />
               </div>
