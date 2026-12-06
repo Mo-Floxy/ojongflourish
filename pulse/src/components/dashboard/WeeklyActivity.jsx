@@ -1,7 +1,7 @@
 import { TrendingUp } from 'lucide-react'
 import Reveal from '../Reveal.jsx'
 
-export default function WeeklyActivity({ chart }) {
+export default function WeeklyActivity({ chart, live = false }) {
   const max = Math.max(...chart.points.map((point) => point.value), chart.goal) * 1.12
   const description = chart.points
     .map((point) => `${point.label}: ${point.value} minutes`)
@@ -44,7 +44,7 @@ export default function WeeklyActivity({ chart }) {
       </div>
 
       <div className="dash-chart__foot">
-        <span><i className="dash-chart__key" aria-hidden="true" /> Sample activity</span>
+        <span><i className="dash-chart__key" aria-hidden="true" /> {live ? 'Your activity' : 'Sample activity'}</span>
         <span><i className="dash-chart__goal-key" aria-hidden="true" /> {chart.goalLabel}</span>
       </div>
     </Reveal>

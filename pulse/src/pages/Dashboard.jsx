@@ -224,7 +224,7 @@ export default function Dashboard() {
 
         <div className="row g-4 dash-panels-row">
           <div className="col-xl-8">
-            <WeeklyActivity chart={data.chart} />
+            <WeeklyActivity chart={data.chart} live={isLive} />
           </div>
           <div className="col-xl-4">
             <GoalProgress goals={goalsData} />
