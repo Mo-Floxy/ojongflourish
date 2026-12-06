@@ -84,8 +84,17 @@ function formatNumber(value) {
   return Math.round(Number(value) || 0).toLocaleString('en-US')
 }
 
+// mysql2 returns DATE/TIMESTAMP columns as Date objects. Calling String() on
+// one yields "Sun Dec 06 2026 22:09:00 GMT+0100 (...)", and replacing the first
+// space with "T" produces "SunTDec 06 ..." which never parses, so the value
+// must be handled as a Date rather than a string.
+function toDate(value) {
+  if (value instanceof Date) return new Date(value.getTime())
+  return new Date(String(value).replace(' ', 'T'))
+}
+
 function formatWhen(value) {
-  const date = new Date(String(value).replace(' ', 'T'))
+  const date = toDate(value)
   if (Number.isNaN(date.getTime())) return 'Recently'
 
   const time = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
@@ -194,7 +203,7 @@ router.get(
     const totals = labels.map(() => 0)
 
     workouts.forEach((workout) => {
-      const date = new Date(String(workout.performed_at).replace(' ', 'T'))
+      const date = toDate(workout.performed_at)
       if (Number.isNaN(date.getTime())) return
 
       const index = period === 'month'
