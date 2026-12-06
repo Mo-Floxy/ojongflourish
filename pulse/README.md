@@ -49,7 +49,7 @@ tracking studio for logging real progress.
 - Daily habit check-ins with a simple streak-friendly flow
 - Goal/target editor that updates dashboard progress calculations
 - Dashboard quick actions now open the relevant tracker tab directly
-- Updated palette: Deep Forest `#0F1F16`, Teal Green `#3B8F7B`, Lime `#A7F432`, Soft White `#EAF3E7`
+- Updated palette: Midnight Energy — base `#07110F`, card `#142F27`, accent `#A3FF12`, text `#F5F8F4`
 
 ## Setup
 
@@ -79,29 +79,51 @@ You can also run them separately with `npm run dev` and `npm run dev:api`.
 
 ## Production
 
+PULSE runs as a single service: Express serves the built React site and the API from the same
+origin, so login cookies stay first-party.
+
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-The root `vercel.json` routes `/api/*` to the serverless Express handler in `api/index.js`.
+`server/app.js` serves `dist/` with an SPA fallback, exposes `GET /healthz` for health checks, and
+keeps `/api/*` on the API router.
 
-Before deploying, set these environment variables in the Vercel project:
+### Render (primary)
+
+- Service type: web service, runtime Node, root directory `pulse`
+- Build command: `npm install --include=dev && npm run build`
+- Start command: `npm start`
+- Health check path: `/healthz`
+- Plan: Free, region Frankfurt
+
+`--include=dev` matters: `NODE_ENV=production` is set at runtime, and npm otherwise skips the dev
+dependencies that provide Vite.
+
+Environment variables:
 
 ```text
+NODE_ENV=production
 DB_HOST
 DB_PORT
 DB_USER
 DB_PASSWORD
 DB_NAME
-DB_SSL
+DB_SSL=true
 JWT_SECRET
-JWT_EXPIRES_IN
-CLIENT_URL
+JWT_EXPIRES_IN=7d
+CLIENT_URL=https://<your-service>.onrender.com
 COOKIE_SECURE=true
 ```
 
-For a hosted MySQL/TiDB database, set `DB_SSL=true`. For a different API domain, set
+Run `npm run db:setup` against the hosted database first, then set `DB_*`. Until the database is
+connected the API returns an honest 503 and the site renders with clearly labelled sample data.
+
+### Vercel (alternative)
+
+The root `vercel.json` routes `/api/*` to the serverless Express handler in `api/index.js`. Set the
+same environment variables above in the Vercel project. For a different API domain, set
 `VITE_API_BASE_URL` on the frontend build.
 
 ## Colors
