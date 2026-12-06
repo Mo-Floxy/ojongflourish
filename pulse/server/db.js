@@ -1,5 +1,6 @@
 import mysql from 'mysql2/promise'
 import { ApiError } from './utils/http.js'
+import { databaseNotConfigured } from './utils/messages.js'
 
 let pool = null
 
@@ -26,10 +27,7 @@ export function dbConfig() {
 export function getPool() {
   if (!pool) {
     if (!process.env.DB_HOST && !process.env.DB_USER && !process.env.DB_PASSWORD) {
-      throw new ApiError(
-        503,
-        'The database is not configured yet. Copy .env.example to .env and add your MySQL credentials.',
-      )
+      throw new ApiError(503, databaseNotConfigured())
     }
     pool = mysql.createPool(dbConfig())
   }

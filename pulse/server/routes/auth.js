@@ -13,6 +13,7 @@ import {
   validateName,
   validatePassword,
 } from '../utils/validate.js'
+import { authNotConfigured } from '../utils/messages.js'
 
 const router = Router()
 
@@ -29,7 +30,7 @@ const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000
 
 function signToken(user) {
   if (!process.env.JWT_SECRET) {
-    throw new ApiError(503, 'Authentication is not configured yet. Add JWT_SECRET to .env.')
+    throw new ApiError(503, authNotConfigured())
   }
   return jwt.sign(
     { email: user.email },

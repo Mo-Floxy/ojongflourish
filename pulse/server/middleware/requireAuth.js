@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken'
 import { ApiError } from '../utils/http.js'
+import { authNotConfigured } from '../utils/messages.js'
 
 export function requireAuth(req, _res, next) {
   const token = req.cookies?.pulse_token
@@ -9,7 +10,7 @@ export function requireAuth(req, _res, next) {
   }
 
   if (!process.env.JWT_SECRET) {
-    return next(new ApiError(503, 'Authentication is not configured yet. Add JWT_SECRET to .env.'))
+    return next(new ApiError(503, authNotConfigured()))
   }
 
   try {

@@ -12,6 +12,7 @@ import profileRoutes from './routes/profile.js'
 import trackingRoutes from './routes/tracking.js'
 import { healthCheck } from './db.js'
 import { ApiError, asyncHandler } from './utils/http.js'
+import { databaseUnreachable } from './utils/messages.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const distDir = path.join(here, '..', 'dist')
@@ -102,9 +103,7 @@ app.use((err, _req, res, next) => {
   if (
     ['ECONNREFUSED', 'ER_ACCESS_DENIED_ERROR', 'ER_BAD_DB_ERROR', 'ENOTFOUND'].includes(err.code)
   ) {
-    return res.status(503).json({
-      error: 'Could not connect to MySQL. Check the database settings in your .env file.',
-    })
+    return res.status(503).json({ error: databaseUnreachable() })
   }
 
   console.error(err)
