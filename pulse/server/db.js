@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import mysql from 'mysql2/promise'
 import { ApiError } from './utils/http.js'
 import { databaseNotConfigured } from './utils/messages.js'
@@ -18,9 +19,27 @@ export function dbConfig() {
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    ...(env('DB_SSL', 'false').toLowerCase() === 'true'
-      ? { ssl: { rejectUnauthorized: false } }
-      : {}),
+    ...(sslOptions() ? { ssl: sslOptions() } : {}),
+  }
+}
+
+// TiDB Cloud issues server certificates from Let's Encrypt, whose ISRG Root X1
+// root already ships in Node's bundled CA store. Verifying against that store is
+// therefore enough -- no cert file needs to be vendored into the repo.
+//
+// Set DB_CA_FILE to point at a PEM bundle to verify against a private CA
+// instead, and DB_SSL_REJECT_UNAUTHORIZED=false only as a last-resort escape
+// hatch (it disables certificate verification entirely).
+function sslOptions() {
+  const enabled = env('DB_SSL', 'false').toLowerCase()
+  if (enabled !== 'true' && enabled !== '1') return null
+
+  const caFile = env('DB_CA_FILE', '')
+  const rejectUnauthorized = env('DB_SSL_REJECT_UNAUTHORIZED', 'true').toLowerCase() !== 'false'
+
+  return {
+    ...(caFile ? { ca: readFileSync(caFile, 'utf8') } : {}),
+    rejectUnauthorized,
   }
 }
 
